@@ -1,0 +1,3200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTPL 10 — Tín Dụng Nhà Nước: Trái Phiếu Chính Phủ</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            midnight: '#040814',
+            navyDeep: '#0B132B',
+            sovereignGold: '#FBBF24',
+            cyberCyan: '#00F0FF',
+            growthEmerald: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. HỆ THỐNG BIẾN & NỀN KHÔNG GIAN HOLOGRAPHIC FINTECH
+       ========================================================================== */
+    :root {
+      --bg-void: #030610;
+      --bg-midnight: #070E22;
+      --gold: #FBBF24;
+      --cyan: #00F0FF;
+      --emerald: #10B981;
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    [contenteditable="true"] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 10%, #0D1D42 0%, #050B1C 55%, #02040A 100%);
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Đường quét laser tinh tế toàn màn hình */
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 240, 255, 0.018) 51%,
+        transparent 52%
+      );
+      background-size: 100% 6px;
+    }
+
+    /* Các tinh vân ánh sáng trôi nổi */
+    .ambient-nebula {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+      animation: nebulaFloat 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(35px, -25px, 0) scale(1.12); }
+    }
+
+    /* ==========================================================================
+       2. HỆ THỐNG CHUYỂN CẢNH SLIDE 3D KHÔNG GIAN (3D SPATIAL TRANSITIONS)
+       ========================================================================== */
+    #presentation-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      perspective: 1450px;
+      transform-style: preserve-3d;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: clamp(4.1rem, 6.8vh, 5.2rem) clamp(1.2rem, 3.8vw, 4.2rem) clamp(4.4rem, 7.2vh, 5.3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform-origin: center center;
+      transform: translate3d(14%, 0, -240px) rotateY(-14deg) scale(0.88);
+      filter: blur(10px) brightness(0.7);
+      transition:
+        transform 840ms var(--ease-spring),
+        opacity 680ms var(--ease-smooth),
+        filter 680ms var(--ease-smooth),
+        visibility 840ms;
+      will-change: transform, opacity, filter;
+    }
+
+    /* Slide đã lướt qua (bên trái lùi sâu) */
+    .slide.prev {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(-14%, 0, -240px) rotateY(14deg) scale(0.88);
+      filter: blur(10px) brightness(0.7);
+    }
+
+    /* Slide kế tiếp (bên phải chuẩn bị lao tới) */
+    .slide.next {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(14%, 0, -240px) rotateY(-14deg) scale(0.88);
+      filter: blur(10px) brightness(0.7);
+    }
+
+    /* Slide đang hoạt động ở trung tâm */
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      filter: blur(0px) brightness(1);
+      z-index: 20;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1280px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 6px;
+    }
+
+    .slide-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Nhịp xuất hiện phân tầng (Staggered Choreography) */
+    .stagger {
+      opacity: 0;
+      transform: translate3d(0, 28px, -30px) scale(0.96);
+      transition:
+        opacity 680ms var(--ease-spring),
+        transform 680ms var(--ease-spring);
+    }
+
+    .slide.active .stagger {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .slide.active .stagger-1 { transition-delay: 60ms; }
+    .slide.active .stagger-2 { transition-delay: 140ms; }
+    .slide.active .stagger-3 { transition-delay: 220ms; }
+    .slide.active .stagger-4 { transition-delay: 300ms; }
+    .slide.active .stagger-5 { transition-delay: 380ms; }
+    .slide.active .stagger-6 { transition-delay: 460ms; }
+
+    /* ==========================================================================
+       3. THẺ 3D TILT, SPOTLIGHT & VIỀN NĂNG LƯỢNG XOAY TRÒN
+       ========================================================================== */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 320ms ease, border-color 320ms ease;
+      will-change: transform;
+    }
+
+    /* Quầng sáng phản chiếu theo chuột (Specular Spotlight) */
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 240, 255, 0.16),
+        rgba(251, 191, 36, 0.08) 40%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(13, 22, 44, 0.74), rgba(6, 11, 25, 0.86));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow:
+        0 20px 45px -15px rgba(2, 6, 23, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      border-radius: 1.25rem;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow:
+        0 25px 55px -12px rgba(2, 6, 23, 0.92),
+        0 0 28px -4px rgba(0, 240, 255, 0.26),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Khung Hologram Vàng Kim với viền sáng xoay tròn */
+    @property --border-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @keyframes spinBorder {
+      to { --border-angle: 360deg; }
+    }
+
+    .holo-gold-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(20, 29, 54, 0.82), rgba(8, 13, 28, 0.92));
+      backdrop-filter: blur(22px);
+      border-radius: 1.5rem;
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        0 24px 55px -15px rgba(0, 0, 0, 0.88),
+        0 0 36px -8px rgba(251, 191, 36, 0.25);
+    }
+
+    .holo-gold-card::after {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        rgba(251, 191, 36, 0.85),
+        rgba(0, 240, 255, 0.45),
+        rgba(16, 185, 129, 0.5),
+        rgba(251, 191, 36, 0.15),
+        rgba(251, 191, 36, 0.9)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 6s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Chữ Gradient công nghệ cao */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 48%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-cyber {
+      background: linear-gradient(135deg, #FFFFFF 0%, #A5F3FC 50%, #00F0FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ==========================================================================
+       4. HIỆU ỨNG TỪ KHÓA, MẠCH ĐIỆN & RUNG CẢNH BÁO
+       ========================================================================== */
+    @keyframes keywordPulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.04); filter: brightness(1.18); }
+    }
+
+    .keyword-pill {
+      display: inline-block;
+      padding: 0.14rem 0.72rem;
+      margin: 0.1rem 0.18rem;
+      border-radius: 0.65rem;
+      font-weight: 800;
+      cursor: pointer;
+      animation: keywordPulse 3s ease-in-out infinite;
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+    .keyword-pill:hover {
+      transform: scale(1.08) translateY(-2px);
+    }
+
+    .keyword-gold {
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #FDE047;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.32);
+    }
+    .keyword-cyan {
+      background: rgba(0, 240, 255, 0.16);
+      border: 1px solid rgba(0, 240, 255, 0.6);
+      color: #67E8F9;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.32);
+      animation-delay: 0.6s;
+    }
+    .keyword-emerald {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: #6EE7B7;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.32);
+      animation-delay: 1.2s;
+    }
+
+    /* Dòng chảy năng lượng SVG */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    .animate-dash-flow {
+      stroke-dasharray: 8 12;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    /* Sóng radar cho biểu tượng Slide 9 */
+    @keyframes radarPing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .radar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1.5px solid currentColor;
+      animation: radarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* Hiệu ứng bước quy trình đang sáng (Slide 7) */
+    .process-step {
+      transition: all 420ms var(--ease-spring);
+    }
+    .process-step.step-active {
+      transform: translateY(-10px) scale(1.05);
+      border-color: #FBBF24 !important;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(11, 19, 43, 0.94)) !important;
+      box-shadow: 0 0 38px rgba(251, 191, 36, 0.45), inset 0 1px 0 rgba(251, 191, 36, 0.5) !important;
+    }
+    .process-arrow {
+      transition: all 350ms ease;
+    }
+    .process-arrow.arrow-active {
+      color: #FBBF24;
+      transform: scale(1.3);
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95));
+    }
+
+    /* Hiệu ứng rung cảnh báo khi chọn sai */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shakeError 420ms ease-in-out;
+    }
+
+    /* Chỉnh sửa inline tên nhóm */
+    .editable-chip {
+      border-bottom: 1.5px dashed rgba(251, 191, 36, 0.65);
+      padding: 0.1rem 0.5rem;
+      border-radius: 0.4rem;
+      transition: all 200ms ease;
+      cursor: text;
+    }
+    .editable-chip:hover, .editable-chip:focus {
+      background: rgba(251, 191, 36, 0.18);
+      border-bottom-color: #FBBF24;
+      outline: none;
+    }
+
+    /* Thanh sóng âm Equalizer sống động trên HUD */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      width: 14px;
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #00F0FF;
+      transition: height 110ms ease, background-color 200ms ease;
+    }
+    .eq-active .eq-bar:nth-child(1) { animation: eqJump 320ms ease-in-out infinite alternate; }
+    .eq-active .eq-bar:nth-child(2) { animation: eqJump 260ms ease-in-out 80ms infinite alternate; background: #FBBF24; }
+    .eq-active .eq-bar:nth-child(3) { animation: eqJump 340ms ease-in-out 140ms infinite alternate; background: #10B981; }
+    .eq-active .eq-bar:nth-child(4) { animation: eqJump 280ms ease-in-out 40ms infinite alternate; }
+
+    @keyframes eqJump {
+      0% { height: 3px; }
+      100% { height: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền Canvas 3D Cyber-Grid + Mạng nơ-ron + Pháo hạt ánh sáng -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="scanline-overlay"></div>
+
+  <!-- Các quầng tinh vân nền -->
+  <div class="ambient-nebula w-[520px] h-[520px] bg-cyan-400/20 -top-36 -left-28"></div>
+  <div class="ambient-nebula w-[480px] h-[480px] bg-amber-400/20 -bottom-36 -right-24" style="animation-delay: -5s;"></div>
+
+  <!-- Thanh tiến trình Laser phát sáng ở đáy màn hình -->
+  <div class="fixed bottom-0 left-0 right-0 h-1 bg-slate-900/90 z-50">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-emerald-400 shadow-[0_0_18px_rgba(0,240,255,0.95)] transition-all duration-500 ease-out" style="width: 8.33%;"></div>
+  </div>
+
+  <!-- Thanh HUD phía trên -->
+  <header class="fixed top-3 left-0 right-0 px-4 md:px-8 flex items-center justify-between z-40 pointer-events-none">
+    <div class="no-slide-click pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-950/80 backdrop-blur-xl border border-cyan-400/25 shadow-[0_0_20px_rgba(0,240,255,0.12)]">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+      </span>
+      <span class="font-mono text-xs md:text-sm font-extrabold tracking-wider text-cyan-300">KTPL 10</span>
+      <span class="text-slate-600 hidden sm:inline">|</span>
+      <span id="hud-slide-title" class="text-xs md:text-sm font-medium text-slate-200 hidden sm:inline truncate max-w-[260px] md:max-w-[380px]">Trang bìa</span>
+    </div>
+
+    <div class="no-slide-click pointer-events-auto flex items-center gap-2">
+      <!-- Nút bắn pháo hoa nhanh mọi lúc (Phím P) -->
+      <button id="btn-fireworks" type="button" title="Bắn loạt pháo hoa rực rỡ (Phím P hoặc Click đúp nền)"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500/25 via-amber-500/25 to-cyan-500/25 hover:from-rose-500/45 hover:via-amber-500/45 hover:to-cyan-500/45 text-amber-200 hover:text-white border border-amber-400/45 backdrop-blur-xl text-xs md:text-sm font-bold transition-all shadow-[0_0_20px_rgba(251,191,36,0.25)] cursor-pointer">
+        <span>🎆</span>
+        <span class="hidden sm:inline">Pháo hoa</span>
+        <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-slate-950/70 text-cyan-300 border border-cyan-400/30 hidden md:inline">P</span>
+      </button>
+
+      <!-- Nút Bật/Tắt Âm thanh tổng hợp kèm Equalizer (Phím M) -->
+      <button id="btn-sound" type="button" title="Bật/Tắt hiệu ứng âm thanh cử chỉ (Phím M)"
+        class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-800/90 text-cyan-300 border border-cyan-400/30 hover:border-cyan-400/60 backdrop-blur-xl text-xs md:text-sm font-medium transition-all shadow-lg cursor-pointer">
+        <span id="audio-eq-bars" class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <svg id="icon-sound-on" class="w-4 h-4 text-cyan-300 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        </svg>
+        <svg id="icon-sound-off" class="w-4 h-4 text-slate-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+        <span id="sound-label" class="hidden lg:inline">Âm thanh</span>
+      </button>
+
+      <!-- Nút mở Lưới tổng quan 12 Slide (Phím G) -->
+      <button id="btn-overview-top" type="button" title="Xem tổng quan 12 slide (Phím G)"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-800/90 text-slate-200 hover:text-cyan-300 border border-slate-700/80 hover:border-cyan-400/40 backdrop-blur-xl text-xs md:text-sm font-medium transition-all shadow-lg cursor-pointer">
+        <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span class="hidden md:inline">12 Slide</span>
+      </button>
+
+      <!-- Nút Toàn màn hình nổi bật (Phím F) -->
+      <button id="btn-fullscreen" type="button" title="Bật/Tắt Toàn màn hình (Phím F)"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/25 to-cyan-500/25 hover:from-amber-500/40 hover:to-cyan-500/40 text-amber-300 hover:text-white border border-amber-400/45 backdrop-blur-xl text-xs md:text-sm font-bold transition-all shadow-[0_0_22px_rgba(251,191,36,0.25)] cursor-pointer">
+        <svg id="icon-fs-enter" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+        <svg id="icon-fs-exit" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" />
+        </svg>
+        <span id="fs-label">Toàn màn hình</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hộp thông báo Toast tinh tế -->
+  <div id="toast-box" class="fixed top-16 right-6 z-50 pointer-events-none opacity-0 translate-y-[-10px] transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-400/45 text-cyan-200 text-xs md:text-sm shadow-2xl backdrop-blur-xl flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+      <span id="toast-message">Thông báo</span>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       5. KHUNG TRÌNH CHIẾU 3D CHÍNH (12 SLIDE)
+       ========================================================================== -->
+  <main id="presentation-viewport">
+
+    <!-- ==================== SLIDE 1: TRANG BÌA ==================== -->
+    <section class="slide active" data-index="0" data-title="Trang bìa">
+      <div class="slide-inner items-center text-center">
+        <div class="stagger stagger-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-400/12 border border-amber-400/40 text-amber-300 font-mono text-xs md:text-sm font-bold tracking-widest uppercase mb-3 shadow-[0_0_28px_rgba(251,191,36,0.22)]">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>KTPL 10 • CHỦ ĐỀ: TÍN DỤNG NHÀ NƯỚC</span>
+        </div>
+
+        <h1 class="stagger stagger-2 text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight mb-4 max-w-4xl" data-scramble>
+          <span class="text-gradient-cyber block">TÍN DỤNG NHÀ NƯỚC:</span>
+          <span class="text-gradient-gold block mt-1">TRÁI PHIẾU CHÍNH PHỦ</span>
+        </h1>
+
+        <!-- Thông tin nhóm chỉnh sửa trực tiếp -->
+        <div class="stagger stagger-3 no-slide-click tilt-card glass-card px-5 py-3 mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs sm:text-sm md:text-base text-slate-200 max-w-3xl">
+          <span class="font-mono font-extrabold text-cyan-300">KTPL 10</span>
+          <span class="text-slate-600">•</span>
+          <span>
+            Tên nhóm:
+            <span id="editable-group" contenteditable="true" spellcheck="false" class="editable-chip font-bold text-amber-300" title="Nhấn để chỉnh sửa tên nhóm">Nhóm 1</span>
+          </span>
+          <span class="text-slate-600">•</span>
+          <span>
+            Thành viên:
+            <span id="editable-members" contenteditable="true" spellcheck="false" class="editable-chip text-slate-100" title="Nhấn để nhập danh sách thành viên">Nhấn để nhập tên thành viên</span>
+          </span>
+        </div>
+
+        <!-- Minh họa SVG Holographic: Cầu dây văng & Cao tốc hiện đại tại Việt Nam -->
+        <div class="stagger stagger-4 w-full max-w-3xl mx-auto my-1">
+          <div class="tilt-card relative rounded-2xl overflow-hidden border border-cyan-400/30 bg-slate-950/70 shadow-[0_25px_60px_rgba(0,0,0,0.85)] p-2">
+            <svg viewBox="0 0 900 245" class="w-full h-auto max-h-[225px] block" aria-label="Minh họa cầu dây văng và đường cao tốc hiện đại tại Việt Nam">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#040A18" />
+                  <stop offset="100%" stop-color="#0D234A" />
+                </linearGradient>
+                <linearGradient id="goldBeam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.2" />
+                  <stop offset="50%" stop-color="#FBBF24" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0.3" />
+                </linearGradient>
+                <linearGradient id="waterReflect" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0E4F75" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#02050E" stop-opacity="0.98" />
+                </linearGradient>
+                <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Bầu trời đêm công nghệ & Mặt nước -->
+              <rect width="900" height="172" fill="url(#skyGrad)" rx="12" />
+              <rect y="172" width="900" height="73" fill="url(#waterReflect)" rx="8" />
+
+              <!-- Đường chân trời đô thị tương lai -->
+              <g fill="#0A1836" opacity="0.9">
+                <rect x="35" y="122" width="24" height="50" rx="2" />
+                <rect x="65" y="102" width="32" height="70" rx="2" />
+                <rect x="104" y="130" width="22" height="42" rx="2" />
+                <rect x="742" y="110" width="28" height="62" rx="2" />
+                <rect x="778" y="90" width="36" height="82" rx="2" />
+                <rect x="822" y="118" width="26" height="54" rx="2" />
+              </g>
+
+              <!-- Cửa sổ phát sáng -->
+              <g fill="#00F0FF" opacity="0.55">
+                <rect x="74" y="112" width="4" height="4" /><rect x="84" y="112" width="4" height="4" />
+                <rect x="74" y="124" width="4" height="4" /><rect x="84" y="124" width="4" height="4" />
+                <rect x="786" y="102" width="5" height="5" /><rect x="798" y="102" width="5" height="5" />
+                <rect x="786" y="116" width="5" height="5" /><rect x="798" y="116" width="5" height="5" />
+              </g>
+
+              <!-- Hai trụ tháp cầu dây văng -->
+              <g stroke="#00F0FF" stroke-width="3" fill="#091226" filter="url(#neonGlow)">
+                <polygon points="275,182 292,34 302,34 318,182" />
+                <line x1="283" y1="112" x2="310" y2="112" stroke="#FBBF24" stroke-width="3.5" />
+                <polygon points="582,182 598,34 608,34 625,182" />
+                <line x1="590" y1="112" x2="617" y2="112" stroke="#FBBF24" stroke-width="3.5" />
+              </g>
+
+              <!-- Hệ thống dây văng phát sáng -->
+              <g stroke-width="1.5" opacity="0.9">
+                <line x1="297" y1="42" x2="135" y2="152" stroke="#00F0FF" />
+                <line x1="297" y1="50" x2="180" y2="152" stroke="#FBBF24" />
+                <line x1="297" y1="58" x2="225" y2="152" stroke="#00F0FF" />
+                <line x1="297" y1="42" x2="445" y2="152" stroke="#FBBF24" />
+                <line x1="297" y1="51" x2="400" y2="152" stroke="#00F0FF" />
+                <line x1="297" y1="60" x2="355" y2="152" stroke="#10B981" />
+
+                <line x1="603" y1="42" x2="455" y2="152" stroke="#FBBF24" />
+                <line x1="603" y1="51" x2="500" y2="152" stroke="#00F0FF" />
+                <line x1="603" y1="60" x2="545" y2="152" stroke="#10B981" />
+                <line x1="603" y1="42" x2="765" y2="152" stroke="#00F0FF" />
+                <line x1="603" y1="50" x2="720" y2="152" stroke="#FBBF24" />
+                <line x1="603" y1="58" x2="675" y2="152" stroke="#00F0FF" />
+              </g>
+
+              <!-- Mặt cầu & cao tốc -->
+              <path id="bridge-deck-path" d="M 12 160 Q 450 138 888 160" stroke="#1E293B" stroke-width="15" fill="none" />
+              <path d="M 12 155 Q 450 133 888 155" stroke="url(#goldBeam)" stroke-width="3.5" fill="none" filter="url(#neonGlow)" />
+              <path d="M 12 161 Q 450 139 888 161" stroke="#00F0FF" stroke-width="1.8" fill="none" class="animate-dash-flow" />
+
+              <!-- Các luồng ánh sáng xe chạy liên tục theo đường cong mặt cầu -->
+              <circle r="4.5" fill="#FBBF24" filter="url(#neonGlow)">
+                <animateMotion dur="3.4s" repeatCount="indefinite" path="M 12 156 Q 450 134 888 156" />
+              </circle>
+              <circle r="4" fill="#00F0FF" filter="url(#neonGlow)">
+                <animateMotion dur="4.2s" begin="1.2s" repeatCount="indefinite" path="M 888 163 Q 450 141 12 163" />
+              </circle>
+              <circle r="3.5" fill="#10B981" filter="url(#neonGlow)">
+                <animateMotion dur="2.8s" begin="0.6s" repeatCount="indefinite" path="M 12 156 Q 450 134 888 156" />
+              </circle>
+
+              <!-- Sóng phản chiếu dưới mặt nước -->
+              <line x1="245" y1="194" x2="350" y2="194" stroke="#00F0FF" stroke-width="1.6" opacity="0.4" />
+              <line x1="550" y1="194" x2="655" y2="194" stroke="#FBBF24" stroke-width="1.6" opacity="0.4" />
+              <line x1="385" y1="214" x2="515" y2="214" stroke="#00F0FF" stroke-width="1.3" opacity="0.28" />
+
+              <!-- Nhãn thông số công nghệ -->
+              <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold">
+                <text x="24" y="28" fill="#00F0FF">● HẠ TẦNG TRỌNG ĐIỂM QUỐC GIA</text>
+                <text x="645" y="28" fill="#FBBF24">NGUỒN VỐN ĐẦU TƯ PHÁT TRIỂN ↗</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <p class="stagger stagger-5 mt-3 text-xs sm:text-sm text-slate-400 flex flex-wrap items-center justify-center gap-2">
+          <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-cyan-400/30 font-mono text-cyan-300">Space</span>
+          <span>Bấm phím Cách, cuộn chuột hoặc nhấn</span>
+          <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-amber-300">Toàn màn hình (F)</span>
+          <span>để trình chiếu</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: KHỞI ĐỘNG (ĐẶT VẤN ĐỀ) ==================== -->
+    <section class="slide" data-index="1" data-title="Khởi động: Câu hỏi tình huống">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 flex items-center justify-between mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider">
+            02 • Khởi động & Đặt vấn đề
+          </span>
+          <span class="text-xs font-mono text-slate-400 hidden sm:inline">TƯƠNG TÁC LỚP HỌC</span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-4" data-scramble>
+          Câu hỏi <span class="text-gradient-gold">tình huống</span>
+        </h2>
+
+        <!-- Khung tình huống Hologram -->
+        <div class="stagger stagger-3 tilt-card holo-gold-card p-5 sm:p-6 mb-5">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/45 flex items-center justify-center shrink-0 text-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <p class="text-base sm:text-xl md:text-2xl font-semibold text-slate-100 leading-relaxed">
+              “Nếu Nhà nước cần nguồn vốn lớn để xây dựng <span class="text-cyan-300 font-bold">đường cao tốc, bệnh viện, trường học</span> nhưng nguồn vốn hiện có chưa đủ, Nhà nước có thể huy động vốn bằng cách nào?”
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Thẻ đáp án tương tác -->
+        <div class="stagger stagger-4 no-slide-click grid grid-cols-1 md:grid-cols-3 gap-4" id="warmup-options">
+          <!-- Đáp án A -->
+          <button type="button" onclick="selectWarmupOption('A', event)" id="warmup-card-A"
+            class="tilt-card glass-card p-5 text-left flex flex-col justify-between transition-all cursor-pointer border-slate-700/80">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-600 flex items-center justify-center font-mono font-bold text-slate-200">A</span>
+                <span id="warmup-badge-A" class="text-xs font-mono px-2.5 py-0.5 rounded-full hidden"></span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white leading-snug">
+                In thêm thật nhiều tiền mặt để chi tiêu ngay
+              </p>
+            </div>
+            <div id="warmup-fb-A" class="hidden mt-3 pt-3 border-t border-rose-500/35 text-xs sm:text-sm text-rose-200 leading-relaxed">
+              <strong>Chưa chính xác!</strong> In tiền vượt quá lượng hàng hóa sẽ gây lạm phát cao, làm đồng tiền mất giá.
+            </div>
+          </button>
+
+          <!-- Đáp án B (Đúng) -->
+          <button type="button" onclick="selectWarmupOption('B', event)" id="warmup-card-B"
+            class="tilt-card glass-card p-5 text-left flex flex-col justify-between transition-all cursor-pointer border-slate-700/80">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-600 flex items-center justify-center font-mono font-bold text-slate-200">B</span>
+                <span id="warmup-badge-B" class="text-xs font-mono px-2.5 py-0.5 rounded-full hidden"></span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white leading-snug">
+                Phát hành Trái phiếu Chính phủ để vay vốn từ tổ chức, cá nhân
+              </p>
+            </div>
+            <div id="warmup-fb-B" class="hidden mt-3 pt-3 border-t border-emerald-400/45 text-xs sm:text-sm text-emerald-200 leading-relaxed">
+              <strong>Chính xác!</strong> Đây là kênh tín dụng nhà nước an toàn, huy động hiệu quả vốn nhàn rỗi phục vụ đầu tư phát triển.
+            </div>
+          </button>
+
+          <!-- Đáp án C -->
+          <button type="button" onclick="selectWarmupOption('C', event)" id="warmup-card-C"
+            class="tilt-card glass-card p-5 text-left flex flex-col justify-between transition-all cursor-pointer border-slate-700/80">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-600 flex items-center justify-center font-mono font-bold text-slate-200">C</span>
+                <span id="warmup-badge-C" class="text-xs font-mono px-2.5 py-0.5 rounded-full hidden"></span>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-white leading-snug">
+                Dừng toàn bộ các dự án đường cao tốc, bệnh viện, trường học
+              </p>
+            </div>
+            <div id="warmup-fb-C" class="hidden mt-3 pt-3 border-t border-rose-500/35 text-xs sm:text-sm text-rose-200 leading-relaxed">
+              <strong>Chưa hợp lý!</strong> Ngừng đầu tư hạ tầng và an sinh sẽ làm chậm sự phát triển kinh tế – xã hội.
+            </div>
+          </button>
+        </div>
+
+        <div class="stagger stagger-5 no-slide-click mt-4 flex items-center justify-between text-xs text-slate-400">
+          <span>💡 Nhấn vào phương án (A, B, C) để kích hoạt phản hồi tương tác.</span>
+          <button type="button" onclick="resetWarmup()" class="px-3 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer">
+            Đặt lại lựa chọn
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: KHÁI NIỆM ==================== -->
+    <section class="slide" data-index="2" data-title="Khái niệm Trái phiếu Chính phủ">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider">
+            03 • Khái niệm cốt lõi
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-5" data-scramble>
+          Trái phiếu Chính phủ <span class="text-gradient-cyber">là gì?</span>
+        </h2>
+
+        <!-- Khung định nghĩa trung tâm với 3 từ khóa phát sáng nhịp thở -->
+        <div class="stagger stagger-3 no-slide-click tilt-card holo-gold-card p-6 sm:p-8 mb-6 text-center">
+          <p class="text-lg sm:text-2xl md:text-3xl font-medium text-slate-100 leading-relaxed">
+            “Trái phiếu Chính phủ là một loại trái phiếu do
+            <span onclick="highlightKeywordCard(1)" class="keyword-pill keyword-gold" title="Nhấn để nhấn mạnh">Chính phủ</span>
+            phát hành nhằm
+            <span onclick="highlightKeywordCard(2)" class="keyword-pill keyword-cyan" title="Nhấn để nhấn mạnh">huy động vốn</span>
+            từ các tổ chức, cá nhân, phục vụ nhu cầu ngân sách nhà nước và
+            <span onclick="highlightKeywordCard(3)" class="keyword-pill keyword-emerald" title="Nhấn để nhấn mạnh">đầu tư phát triển</span>.”
+          </p>
+        </div>
+
+        <!-- 3 Thẻ phân tích 3 từ khóa -->
+        <div class="stagger stagger-4 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div id="kw-card-1" class="tilt-card glass-card p-5 border-t-2 border-t-amber-400 transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/45 flex items-center justify-center text-amber-300 font-mono font-bold">
+                01
+              </div>
+              <h3 class="text-lg font-extrabold text-amber-300 tracking-wide">CHÍNH PHỦ</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Chủ thể phát hành có <strong class="text-white">uy tín và mức độ bảo đảm cao nhất</strong> quốc gia.
+            </p>
+          </div>
+
+          <div id="kw-card-2" class="tilt-card glass-card p-5 border-t-2 border-t-cyan-400 transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-400/45 flex items-center justify-center text-cyan-300 font-mono font-bold">
+                02
+              </div>
+              <h3 class="text-lg font-extrabold text-cyan-300 tracking-wide">HUY ĐỘNG VỐN</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Thu hút nguồn vốn nhàn rỗi từ <strong class="text-white">các tổ chức, cá nhân</strong> trong xã hội.
+            </p>
+          </div>
+
+          <div id="kw-card-3" class="tilt-card glass-card p-5 border-t-2 border-t-emerald-400 transition-all">
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/15 border border-emerald-400/45 flex items-center justify-center text-emerald-300 font-mono font-bold">
+                03
+              </div>
+              <h3 class="text-lg font-extrabold text-emerald-300 tracking-wide">ĐẦU TƯ PHÁT TRIỂN</h3>
+            </div>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Phục vụ <strong class="text-white">ngân sách nhà nước</strong> và xây dựng hạ tầng, phát triển đất nước.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: CÁC CHỦ THỂ VÀ MỤC ĐÍCH ==================== -->
+    <section class="slide" data-index="3" data-title="Các chủ thể và mục đích">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider">
+            04 • Cấu trúc quan hệ tín dụng
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-6" data-scramble>
+          Ai vay? Ai cho vay? <span class="text-gradient-gold">Vay để làm gì?</span>
+        </h2>
+
+        <!-- Bố cục 3 trụ cột kết nối bằng đường truyền năng lượng SVG -->
+        <div class="stagger stagger-3 grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+          <!-- Trụ cột 1: Chủ thể đi vay -->
+          <div class="lg:col-span-3 tilt-card glass-card p-6 flex flex-col justify-between border-amber-400/40">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-400/15 text-amber-300 text-xs font-mono font-bold mb-4">
+                CHỦ THỂ ĐI VAY
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-4 shadow-[0_0_20px_rgba(251,191,36,0.2)]">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-extrabold text-white mb-2">Nhà nước</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Chính phủ phát hành trái phiếu và <strong class="text-amber-300">cam kết hoàn trả</strong> tiền gốc, lãi đầy đủ khi đến hạn.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-xs font-mono text-amber-300">
+              Bên phát hành & nhận vốn
+            </div>
+          </div>
+
+          <!-- Đường truyền năng lượng hai chiều SVG -->
+          <div class="lg:col-span-1 flex items-center justify-center py-1">
+            <div class="flex flex-col items-center w-full">
+              <span class="text-[11px] font-mono font-bold text-cyan-300 mb-1">Dòng vốn ⟵</span>
+              <svg viewBox="0 0 80 44" class="w-20 h-11 rotate-90 lg:rotate-0">
+                <line x1="6" y1="14" x2="74" y2="14" stroke="#00F0FF" stroke-width="2.5" class="animate-dash-flow" />
+                <polygon points="6,14 15,9 15,19" fill="#00F0FF" />
+                <line x1="6" y1="30" x2="74" y2="30" stroke="#FBBF24" stroke-width="2.5" class="animate-dash-flow" />
+                <polygon points="74,30 65,25 65,35" fill="#FBBF24" />
+              </svg>
+              <span class="text-[11px] font-mono font-bold text-amber-300 mt-1">⟶ Trái phiếu</span>
+            </div>
+          </div>
+
+          <!-- Trụ cột 2: Chủ thể cho vay -->
+          <div class="lg:col-span-3 tilt-card glass-card p-6 flex flex-col justify-between border-cyan-400/40">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 text-xs font-mono font-bold mb-4">
+                CHỦ THỂ CHO VAY
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 mb-4 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Tổ chức, cá nhân mua trái phiếu</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Ngân hàng, doanh nghiệp, quỹ đầu tư và <strong class="text-cyan-300">người dân</strong> có nguồn vốn nhàn rỗi.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-xs font-mono text-cyan-300">
+              Trái chủ (Nhà đầu tư)
+            </div>
+          </div>
+
+          <!-- Đường truyền năng lượng hướng tới Mục đích -->
+          <div class="lg:col-span-1 flex items-center justify-center py-1">
+            <div class="flex flex-col items-center w-full">
+              <span class="text-[11px] font-mono font-bold text-emerald-300 mb-1">Giải ngân</span>
+              <svg viewBox="0 0 80 30" class="w-20 h-8 rotate-90 lg:rotate-0">
+                <line x1="6" y1="15" x2="72" y2="15" stroke="#10B981" stroke-width="2.6" class="animate-dash-flow" />
+                <polygon points="74,15 64,9 64,21" fill="#10B981" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Trụ cột 3: Mục đích -->
+          <div class="lg:col-span-3 tilt-card glass-card p-6 flex flex-col justify-between border-emerald-400/40">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-400/15 text-emerald-300 text-xs font-mono font-bold mb-4">
+                MỤC ĐÍCH SỬ DỤNG
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mb-4 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Ngân sách & Phát triển</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Huy động vốn cho <strong class="text-emerald-300">ngân sách nhà nước</strong> và phát triển kinh tế – xã hội theo quy định.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-xs font-mono text-emerald-300">
+              Lợi ích quốc gia & cộng đồng
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: ĐẶC ĐIỂM CỦA TRÁI PHIẾU CHÍNH PHỦ ==================== -->
+    <section class="slide" data-index="4" data-title="Đặc điểm của Trái phiếu Chính phủ">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider">
+            05 • Nhận diện bản chất
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-6" data-scramble>
+          Đặc điểm của <span class="text-gradient-gold">Trái phiếu Chính phủ</span>
+        </h2>
+
+        <!-- 4 Module công nghệ với hiệu ứng nghiêng 3D & spotlight -->
+        <div class="stagger stagger-3 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Module 1 -->
+          <div class="tilt-card glass-card p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/45 flex items-center justify-center shrink-0 text-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.2)]">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs text-amber-300 font-bold">MODULE 01</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5 mb-1.5">Do Chính phủ phát hành</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Có độ an toàn và mức độ tín nhiệm cao nhất trên thị trường tài chính nhờ uy tín quốc gia bảo đảm.
+              </p>
+            </div>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="tilt-card glass-card p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-cyan-400/15 border border-cyan-400/45 flex items-center justify-center shrink-0 text-cyan-300 shadow-[0_0_18px_rgba(0,240,255,0.2)]">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs text-cyan-300 font-bold">MODULE 02</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5 mb-1.5">Có mệnh giá, kỳ hạn và điều kiện thanh toán theo quy định</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Giá trị gốc, thời hạn vay và phương thức thanh toán được công bố rõ ràng, minh bạch theo pháp luật.
+              </p>
+            </div>
+          </div>
+
+          <!-- Module 3 -->
+          <div class="tilt-card glass-card p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-400/15 border border-emerald-400/45 flex items-center justify-center shrink-0 text-emerald-300 shadow-[0_0_18px_rgba(16,185,129,0.2)]">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="5" x2="5" y2="19" />
+                <circle cx="6.5" cy="6.5" r="2.5" />
+                <circle cx="17.5" cy="17.5" r="2.5" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs text-emerald-300 font-bold">MODULE 03</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5 mb-1.5">Có thể có lãi suất hoặc hình thức thanh toán theo điều kiện phát hành</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Linh hoạt áp dụng lãi suất cố định, thả nổi hoặc phát hành chiết khấu theo từng đợt huy động vốn.
+              </p>
+            </div>
+          </div>
+
+          <!-- Module 4 -->
+          <div class="tilt-card glass-card p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-purple-400/15 border border-purple-400/45 flex items-center justify-center shrink-0 text-purple-300 shadow-[0_0_18px_rgba(168,85,247,0.2)]">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-mono text-xs text-purple-300 font-bold">MODULE 04</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5 mb-1.5">Nhà nước có nghĩa vụ thanh toán tiền gốc, lãi theo cam kết</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Được ngân sách nhà nước bảo đảm chi trả đầy đủ, đúng hạn cho người sở hữu trái phiếu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: CÁC HÌNH THỨC (PHÂN LOẠI) ==================== -->
+    <section class="slide" data-index="5" data-title="Các hình thức Trái phiếu Chính phủ">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-2 text-center">
+          <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider">
+            06 • Phân loại phổ biến
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white text-center mb-4" data-scramble>
+          Một số hình thức <span class="text-gradient-cyber">Trái phiếu Chính phủ</span>
+        </h2>
+
+        <!-- Nút trung tâm & Mạch điện SVG phân nhánh động -->
+        <div class="stagger stagger-3 flex flex-col items-center">
+          <div class="holo-gold-card px-8 py-3 text-center">
+            <span class="text-base sm:text-xl font-black text-amber-300 tracking-wider">TRÁI PHIẾU CHÍNH PHỦ</span>
+          </div>
+
+          <svg class="w-full max-w-4xl h-12 hidden md:block" viewBox="0 0 800 50" fill="none">
+            <path d="M 400 0 L 400 24" stroke="#FBBF24" stroke-width="2.6" />
+            <path d="M 135 24 L 665 24" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.4" />
+            <path d="M 135 24 L 665 24" stroke="#00F0FF" stroke-width="2.4" class="animate-dash-flow" />
+            <path d="M 135 24 L 135 50" stroke="#00F0FF" stroke-width="2.4" />
+            <path d="M 400 24 L 400 50" stroke="#FBBF24" stroke-width="2.4" />
+            <path d="M 665 24 L 665 50" stroke="#10B981" stroke-width="2.4" />
+            <circle cx="400" cy="24" r="4.5" fill="#FBBF24" />
+            <circle cx="135" cy="24" r="4" fill="#00F0FF" />
+            <circle cx="665" cy="24" r="4" fill="#10B981" />
+          </svg>
+        </div>
+
+        <!-- 3 Nhánh hình thức kèm SVG động riêng -->
+        <div class="stagger stagger-4 grid grid-cols-1 md:grid-cols-3 gap-5 mt-3 md:mt-0">
+          <!-- Nhánh 1: Tín phiếu kho bạc -->
+          <div class="tilt-card glass-card p-5 flex flex-col items-center text-center border-t-2 border-t-cyan-400">
+            <div class="w-24 h-20 mb-3 flex items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-400/30 p-2">
+              <svg viewBox="0 0 80 64" class="w-full h-full">
+                <rect x="8" y="12" width="44" height="36" rx="5" fill="#081024" stroke="#00F0FF" stroke-width="2.2" />
+                <line x1="16" y1="23" x2="36" y2="23" stroke="#67E8F9" stroke-width="2" />
+                <line x1="16" y1="31" x2="30" y2="31" stroke="#00F0FF" stroke-width="2" />
+                <circle cx="56" cy="40" r="16" fill="#040814" stroke="#FBBF24" stroke-width="2.2" />
+                <line x1="56" y1="40" x2="56" y2="30" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round">
+                  <animateTransform attributeName="transform" type="rotate" from="0 56 40" to="360 56 40" dur="6s" repeatCount="indefinite" />
+                </line>
+                <line x1="56" y1="40" x2="63" y2="43" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 font-mono text-xs font-bold mb-2">Kỳ hạn dưới 1 năm</span>
+            <h3 class="text-xl font-extrabold text-white mb-2">Tín phiếu kho bạc</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Loại trái phiếu ngắn hạn do Kho bạc Nhà nước phát hành nhằm <strong class="text-cyan-300">bù đắp thiếu hụt tạm thời</strong> của ngân sách nhà nước.
+            </p>
+          </div>
+
+          <!-- Nhánh 2: Trái phiếu kho bạc -->
+          <div class="tilt-card glass-card p-5 flex flex-col items-center text-center border-t-2 border-t-amber-400">
+            <div class="w-24 h-20 mb-3 flex items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-400/30 p-2">
+              <svg viewBox="0 0 80 64" class="w-full h-full">
+                <polygon points="34,8 10,20 58,20" fill="#081024" stroke="#FBBF24" stroke-width="2" />
+                <rect x="14" y="20" width="40" height="30" fill="#081024" stroke="#FBBF24" stroke-width="2" />
+                <line x1="22" y1="24" x2="22" y2="46" stroke="#FDE047" stroke-width="2.2" />
+                <line x1="34" y1="24" x2="34" y2="46" stroke="#FDE047" stroke-width="2.2" />
+                <line x1="46" y1="24" x2="46" y2="46" stroke="#FDE047" stroke-width="2.2" />
+                <polyline points="48,52 57,41 64,45 74,31" fill="none" stroke="#10B981" stroke-width="2.8" stroke-linecap="round" class="animate-dash-flow" />
+              </svg>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 font-mono text-xs font-bold mb-2">Kỳ hạn từ 1 năm trở lên</span>
+            <h3 class="text-xl font-extrabold text-white mb-2">Trái phiếu kho bạc</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Trái phiếu trung và dài hạn giúp <strong class="text-amber-300">huy động vốn ổn định</strong> cho ngân sách nhà nước và đầu tư phát triển.
+            </p>
+          </div>
+
+          <!-- Nhánh 3: Công trái xây dựng Tổ quốc -->
+          <div class="tilt-card glass-card p-5 flex flex-col items-center text-center border-t-2 border-t-emerald-400">
+            <div class="w-24 h-20 mb-3 flex items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-2">
+              <svg viewBox="0 0 80 64" class="w-full h-full">
+                <path d="M 8 46 Q 40 22 72 46" fill="none" stroke="#10B981" stroke-width="2.6" />
+                <line x1="6" y1="46" x2="74" y2="46" stroke="#00F0FF" stroke-width="2.4" />
+                <line x1="24" y1="35" x2="24" y2="46" stroke="#10B981" stroke-width="1.8" />
+                <line x1="40" y1="34" x2="40" y2="46" stroke="#10B981" stroke-width="1.8" />
+                <line x1="56" y1="35" x2="56" y2="46" stroke="#10B981" stroke-width="1.8" />
+                <polygon points="40,7 42.5,14 50,14 44,18.5 46,25.5 40,21 34,25.5 36,18.5 30,14 37.5,14" fill="#FBBF24">
+                  <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite" />
+                </polygon>
+              </svg>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 font-mono text-xs font-bold mb-2">Công trình trọng điểm</span>
+            <h3 class="text-xl font-extrabold text-white mb-2">Công trái xây dựng Tổ quốc</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Huy động nguồn vốn từ <strong class="text-emerald-300">tinh thần đóng góp của nhân dân</strong> để xây dựng các công trình quan trọng quốc gia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: QUY TRÌNH HOẠT ĐỘNG ==================== -->
+    <section class="slide" data-index="6" data-title="Quy trình hoạt động">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider">
+            07 • Cơ chế vận hành
+          </span>
+
+          <!-- Nút kích hoạt mô phỏng dòng vốn -->
+          <button id="btn-simulate-flow" type="button" onclick="toggleProcessSimulation()"
+            class="no-slide-click flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-[0_0_28px_rgba(251,191,36,0.45)] transition-all cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span id="btn-simulate-text">Kích hoạt mô phỏng dòng vốn</span>
+          </button>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-6" data-scramble>
+          Trái phiếu Chính phủ <span class="text-gradient-gold">vận hành như thế nào?</span>
+        </h2>
+
+        <!-- Sơ đồ 5 bước nối tiếp bằng đường ống mạch điện phát sáng -->
+        <div class="stagger stagger-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2">
+          <!-- Bước 1 -->
+          <div id="proc-step-1" class="process-step tilt-card flex-1 glass-card p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/45 text-amber-300 font-mono font-bold text-sm flex items-center justify-center">01</span>
+              <span class="text-[11px] font-mono text-slate-400">PHÁT HÀNH</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+              Nhà nước phát hành trái phiếu
+            </h3>
+          </div>
+
+          <div id="proc-arrow-1" class="process-arrow flex items-center justify-center text-cyan-400 py-0.5">
+            <svg class="w-7 h-7 rotate-90 lg:rotate-0" viewBox="0 0 28 24" fill="none">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.5" class="animate-dash-flow" />
+              <polyline points="17 6 24 12 17 18" stroke="currentColor" stroke-width="2.5" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Bước 2 -->
+          <div id="proc-step-2" class="process-step tilt-card flex-1 glass-card p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-cyan-400/20 border border-cyan-400/45 text-cyan-300 font-mono font-bold text-sm flex items-center justify-center">02</span>
+              <span class="text-[11px] font-mono text-slate-400">ĐẦU TƯ</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+              Tổ chức, cá nhân mua trái phiếu
+            </h3>
+          </div>
+
+          <div id="proc-arrow-2" class="process-arrow flex items-center justify-center text-cyan-400 py-0.5">
+            <svg class="w-7 h-7 rotate-90 lg:rotate-0" viewBox="0 0 28 24" fill="none">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.5" class="animate-dash-flow" />
+              <polyline points="17 6 24 12 17 18" stroke="currentColor" stroke-width="2.5" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Bước 3 -->
+          <div id="proc-step-3" class="process-step tilt-card flex-1 glass-card p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-cyan-400/20 border border-cyan-400/45 text-cyan-300 font-mono font-bold text-sm flex items-center justify-center">03</span>
+              <span class="text-[11px] font-mono text-slate-400">HUY ĐỘNG</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+              Nhà nước huy động vốn
+            </h3>
+          </div>
+
+          <div id="proc-arrow-3" class="process-arrow flex items-center justify-center text-cyan-400 py-0.5">
+            <svg class="w-7 h-7 rotate-90 lg:rotate-0" viewBox="0 0 28 24" fill="none">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.5" class="animate-dash-flow" />
+              <polyline points="17 6 24 12 17 18" stroke="currentColor" stroke-width="2.5" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Bước 4 -->
+          <div id="proc-step-4" class="process-step tilt-card flex-1 glass-card p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-emerald-400/20 border border-emerald-400/45 text-emerald-300 font-mono font-bold text-sm flex items-center justify-center">04</span>
+              <span class="text-[11px] font-mono text-slate-400">GIẢI NGÂN</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+              Sử dụng vốn theo mục tiêu
+            </h3>
+          </div>
+
+          <div id="proc-arrow-4" class="process-arrow flex items-center justify-center text-cyan-400 py-0.5">
+            <svg class="w-7 h-7 rotate-90 lg:rotate-0" viewBox="0 0 28 24" fill="none">
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.5" class="animate-dash-flow" />
+              <polyline points="17 6 24 12 17 18" stroke="currentColor" stroke-width="2.5" fill="none" />
+            </svg>
+          </div>
+
+          <!-- Bước 5 -->
+          <div id="proc-step-5" class="process-step tilt-card flex-1 glass-card p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/45 text-amber-300 font-mono font-bold text-sm flex items-center justify-center">05</span>
+              <span class="text-[11px] font-mono text-slate-400">ĐÁO HẠN</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+              Thanh toán gốc, lãi khi đến hạn
+            </h3>
+          </div>
+        </div>
+
+        <!-- Thanh trạng thái mô phỏng -->
+        <div class="stagger stagger-4 mt-5 glass-card px-5 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="sim-indicator" class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <p id="sim-caption" class="text-xs sm:text-sm text-slate-300">
+              Nhấn nút <strong class="text-amber-300">“Kích hoạt mô phỏng dòng vốn”</strong> để theo dõi chu trình khép kín từ phát hành đến đáo hạn.
+            </p>
+          </div>
+          <span id="sim-step-counter" class="font-mono text-xs font-bold text-amber-300 shrink-0">Sẵn sàng</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: VÍ DỤ MINH HỌA ==================== -->
+    <section class="slide" data-index="7" data-title="Ví dụ minh họa giả định">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-2">
+          <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 font-mono text-xs font-bold uppercase tracking-wider">
+            08 • Tình huống vận dụng
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-4" data-scramble>
+          Một đợt phát hành <span class="text-gradient-cyber">trái phiếu giả định</span>
+        </h2>
+
+        <!-- Khung kịch bản với bộ đếm số tự động 0 -> 100 TỶ ĐỒNG -->
+        <div class="stagger stagger-3 tilt-card holo-gold-card p-5 mb-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-300 uppercase mb-1.5">
+              <span>● KỊCH BẢN MINH HỌA</span>
+            </div>
+            <p class="text-lg sm:text-2xl font-bold text-white leading-snug">
+              Nhà nước huy động
+              <span class="text-gradient-gold font-black text-2xl sm:text-4xl font-mono inline-block px-1">
+                <span id="counter-100-ty">100</span> tỷ đồng
+              </span>
+              thông qua trái phiếu để phục vụ một dự án giao thông.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex justify-center">
+            <svg viewBox="0 0 260 95" class="w-full max-w-[250px] h-auto rounded-xl bg-slate-950/80 border border-cyan-400/30 p-2">
+              <path d="M 10 75 Q 130 22 250 75" fill="none" stroke="#FBBF24" stroke-width="3" />
+              <line x1="65" y1="53" x2="65" y2="82" stroke="#00F0FF" stroke-width="3" />
+              <line x1="130" y1="48" x2="130" y2="82" stroke="#00F0FF" stroke-width="3" />
+              <line x1="195" y1="53" x2="195" y2="82" stroke="#00F0FF" stroke-width="3" />
+              <line x1="6" y1="82" x2="254" y2="82" stroke="#10B981" stroke-width="3" />
+              <circle r="3.5" fill="#00F0FF">
+                <animateMotion dur="2.5s" repeatCount="indefinite" path="M 10 74 Q 130 21 250 74" />
+              </circle>
+              <text x="130" y="20" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold">DỰ ÁN GIAO THÔNG: 100 TỶ</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3 Giai đoạn diễn biến -->
+        <div class="stagger stagger-4 grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div class="tilt-card glass-card p-5 border-l-4 border-l-cyan-400">
+            <span class="font-mono text-xs text-cyan-300 font-bold">GIAI ĐOẠN 01 • HUY ĐỘNG</span>
+            <h3 class="text-lg font-extrabold text-white mt-1 mb-1.5">Người mua đưa vốn cho Nhà nước</h3>
+            <p class="text-sm text-slate-300">
+              Các tổ chức, cá nhân đăng ký mua trái phiếu và chuyển đủ <strong class="text-amber-300">100 tỷ đồng</strong> vào ngân sách.
+            </p>
+          </div>
+
+          <div class="tilt-card glass-card p-5 border-l-4 border-l-emerald-400">
+            <span class="font-mono text-xs text-emerald-300 font-bold">GIAI ĐOẠN 02 • TRIỂN KHAI</span>
+            <h3 class="text-lg font-extrabold text-white mt-1 mb-1.5">Nhà nước sử dụng vốn theo kế hoạch</h3>
+            <p class="text-sm text-slate-300">
+              Nguồn vốn được giải ngân đúng mục đích để <strong class="text-emerald-300">xây dựng công trình giao thông</strong> trọng điểm.
+            </p>
+          </div>
+
+          <div class="tilt-card glass-card p-5 border-l-4 border-l-amber-400">
+            <span class="font-mono text-xs text-amber-300 font-bold">GIAI ĐOẠN 03 • HOÀN TRẢ</span>
+            <h3 class="text-lg font-extrabold text-white mt-1 mb-1.5">Nhà nước thanh toán gốc và lãi</h3>
+            <p class="text-sm text-slate-300">
+              Khi trái phiếu đến hạn, Nhà nước <strong class="text-amber-300">hoàn trả đầy đủ tiền gốc và lãi</strong> theo điều kiện phát hành.
+            </p>
+          </div>
+        </div>
+
+        <!-- Nhãn ghi rõ: Ví dụ giả định -->
+        <div class="stagger stagger-5 px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 text-center shadow-[0_0_20px_rgba(251,191,36,0.15)]">
+          <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span>Lưu ý: Ví dụ giả định, không phải số liệu thực tế.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: VAI TRÒ ==================== -->
+    <section class="slide" data-index="8" data-title="Vai trò của Trái phiếu Chính phủ">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider">
+            09 • Tác động vĩ mô
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-6" data-scramble>
+          Vai trò của <span class="text-gradient-gold">Trái phiếu Chính phủ</span>
+        </h2>
+
+        <!-- 4 Thẻ vai trò với hiệu ứng sóng radar -->
+        <div class="stagger stagger-3 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="tilt-card glass-card p-6 flex items-center gap-5 border-cyan-400/30">
+            <div class="relative w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/45 flex items-center justify-center shrink-0 text-cyan-300 font-mono text-xl font-black">
+              <span class="radar-ring"></span>
+              01
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mb-1">Huy động nguồn vốn cho Nhà nước</h3>
+              <p class="text-sm text-slate-300">Tập trung nhanh chóng các nguồn vốn nhàn rỗi trong và ngoài nước thông qua kênh an toàn.</p>
+            </div>
+          </div>
+
+          <div class="tilt-card glass-card p-6 flex items-center gap-5 border-amber-400/30">
+            <div class="relative w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center shrink-0 text-amber-300 font-mono text-xl font-black">
+              <span class="radar-ring" style="animation-delay: 0.6s;"></span>
+              02
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mb-1">Bổ sung nguồn lực phục vụ ngân sách</h3>
+              <p class="text-sm text-slate-300">Giúp cân đối thu – chi ngân sách nhà nước, bảo đảm nguồn lực tài chính ổn định cho quốc gia.</p>
+            </div>
+          </div>
+
+          <div class="tilt-card glass-card p-6 flex items-center gap-5 border-emerald-400/30">
+            <div class="relative w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/45 flex items-center justify-center shrink-0 text-emerald-300 font-mono text-xl font-black">
+              <span class="radar-ring" style="animation-delay: 1.2s;"></span>
+              03
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mb-1">Hỗ trợ đầu tư phát triển cơ sở hạ tầng</h3>
+              <p class="text-sm text-slate-300">Tạo nguồn vốn dài hạn xây dựng đường cao tốc, cầu cảng, bệnh viện, trường học, năng lượng.</p>
+            </div>
+          </div>
+
+          <div class="tilt-card glass-card p-6 flex items-center gap-5 border-purple-400/30">
+            <div class="relative w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-400/45 flex items-center justify-center shrink-0 text-purple-300 font-mono text-xl font-black">
+              <span class="radar-ring" style="animation-delay: 1.8s;"></span>
+              04
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white mb-1">Góp phần thúc đẩy phát triển kinh tế – xã hội</h3>
+              <p class="text-sm text-slate-300">Tạo động lực tăng trưởng kinh tế bền vững và nâng cao chất lượng đời sống nhân dân.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: Ý NGHĨA ==================== -->
+    <section class="slide" data-index="9" data-title="Ý nghĩa đối với các chủ thể">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 mb-3">
+          <span class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-xs font-bold uppercase tracking-wider">
+            10 • Giá trị đa chiều
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-6" data-scramble>
+          Ý nghĩa <span class="text-gradient-cyber">đối với các chủ thể</span>
+        </h2>
+
+        <!-- Bảng điều khiển 3 cột đối xứng phát sáng -->
+        <div class="stagger stagger-3 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Cột 1: Nhà nước -->
+          <div class="tilt-card glass-card p-6 flex flex-col justify-between border-t-4 border-t-amber-400">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-4 shadow-[0_0_20px_rgba(251,191,36,0.2)]">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14" />
+                  <path d="M9 9h1M14 9h1M9 13h1M14 13h1" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-amber-300 mb-2">Đối với Nhà nước</h3>
+              <p class="text-base text-slate-200 leading-relaxed">
+                Có thêm <strong class="text-white">nguồn vốn quan trọng</strong> để chủ động thực hiện các mục tiêu phát triển kinh tế – xã hội và an sinh đất nước.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-800 text-xs font-mono text-amber-300">
+              Chủ động nguồn lực quốc gia
+            </div>
+          </div>
+
+          <!-- Cột 2: Nền kinh tế -->
+          <div class="tilt-card glass-card p-6 flex flex-col justify-between border-t-4 border-t-cyan-400">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 mb-4 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-cyan-300 mb-2">Đối với nền kinh tế</h3>
+              <p class="text-base text-slate-200 leading-relaxed">
+                Hỗ trợ đầu tư, <strong class="text-white">phát triển cơ sở hạ tầng</strong> đồng bộ, khơi thông dòng vốn và thúc đẩy tăng trưởng bền vững.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-800 text-xs font-mono text-cyan-300">
+              Động lực tăng trưởng vĩ mô
+            </div>
+          </div>
+
+          <!-- Cột 3: Người mua -->
+          <div class="tilt-card glass-card p-6 flex flex-col justify-between border-t-4 border-t-emerald-400">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mb-4 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-emerald-300 mb-2">Đối với người mua</h3>
+              <p class="text-base text-slate-200 leading-relaxed">
+                Có thể <strong class="text-white">nhận lãi theo điều kiện trái phiếu</strong>, sở hữu kênh đầu tư an toàn cao và góp phần xây dựng đất nước.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-800 text-xs font-mono text-emerald-300">
+              “Ích nước – Lợi nhà”
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: TƯƠNG TÁC NHANH (MINI-GAME) ==================== -->
+    <section class="slide" data-index="10" data-title="Tương tác nhanh: Thử thách kiến thức">
+      <div class="slide-inner">
+        <div class="stagger stagger-1 flex flex-wrap items-center justify-between gap-3 mb-2">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider">
+            11 • Mini-Game Tương tác trực tiếp
+          </span>
+
+          <div class="no-slide-click flex items-center gap-3">
+            <div class="px-4 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/45 font-mono text-xs sm:text-sm font-bold text-amber-300 flex items-center gap-2">
+              <span>Điểm: <span id="quiz-score" class="text-white text-base">0</span>/3</span>
+              <span id="quiz-combo" class="hidden px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-300 text-xs">COMBO x2</span>
+            </div>
+            <button type="button" onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-600 text-xs font-semibold transition cursor-pointer">
+              Chơi lại
+            </button>
+          </div>
+        </div>
+
+        <div class="stagger stagger-2 flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-scramble>
+            Tương tác nhanh: <span class="text-gradient-gold">Thử thách kiến thức</span>
+          </h2>
+          <!-- Thanh tiến trình Mini-Game -->
+          <div class="w-full sm:w-48 h-2 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Bộ 3 câu hỏi trắc nghiệm nhanh -->
+        <div class="stagger stagger-3 no-slide-click grid grid-cols-1 lg:grid-cols-3 gap-4" id="quiz-container">
+          <!-- Câu 1 -->
+          <div class="tilt-card glass-card p-4 sm:p-5 flex flex-col justify-between" id="quiz-q-1">
+            <div>
+              <span class="font-mono text-xs text-cyan-300 font-bold">CÂU HỎI 01</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 mb-3">
+                Chủ thể nào phát hành Trái phiếu Chính phủ?
+              </h3>
+              <div class="space-y-2">
+                <button type="button" onclick="answerQuiz(1, 'A', false, event)" class="quiz-btn-1 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-cyan-400 mr-1.5">A.</strong> Doanh nghiệp tư nhân
+                </button>
+                <button type="button" onclick="answerQuiz(1, 'B', true, event)" class="quiz-btn-1 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-cyan-400 mr-1.5">B.</strong> Chính phủ
+                </button>
+                <button type="button" onclick="answerQuiz(1, 'C', false, event)" class="quiz-btn-1 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-cyan-400 mr-1.5">C.</strong> Cá nhân
+                </button>
+              </div>
+            </div>
+            <div id="quiz-fb-1" class="mt-3 text-xs font-medium text-slate-400 min-h-[20px]">
+              Chọn 1 đáp án đúng
+            </div>
+          </div>
+
+          <!-- Câu 2 -->
+          <div class="tilt-card glass-card p-4 sm:p-5 flex flex-col justify-between" id="quiz-q-2">
+            <div>
+              <span class="font-mono text-xs text-amber-300 font-bold">CÂU HỎI 02</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 mb-3">
+                Hình thức trái phiếu Chính phủ nào có kỳ hạn ngắn (dưới 1 năm)?
+              </h3>
+              <div class="space-y-2">
+                <button type="button" onclick="answerQuiz(2, 'A', true, event)" class="quiz-btn-2 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-amber-400 mr-1.5">A.</strong> Tín phiếu kho bạc
+                </button>
+                <button type="button" onclick="answerQuiz(2, 'B', false, event)" class="quiz-btn-2 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-amber-400 mr-1.5">B.</strong> Công trái xây dựng Tổ quốc
+                </button>
+                <button type="button" onclick="answerQuiz(2, 'C', false, event)" class="quiz-btn-2 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-amber-400 mr-1.5">C.</strong> Trái phiếu doanh nghiệp
+                </button>
+              </div>
+            </div>
+            <div id="quiz-fb-2" class="mt-3 text-xs font-medium text-slate-400 min-h-[20px]">
+              Chọn 1 đáp án đúng
+            </div>
+          </div>
+
+          <!-- Câu 3 -->
+          <div class="tilt-card glass-card p-4 sm:p-5 flex flex-col justify-between" id="quiz-q-3">
+            <div>
+              <span class="font-mono text-xs text-emerald-300 font-bold">CÂU HỎI 03</span>
+              <h3 class="text-base sm:text-lg font-bold text-white mt-1 mb-3">
+                Khi trái phiếu đến hạn, Nhà nước có nghĩa vụ gì?
+              </h3>
+              <div class="space-y-2">
+                <button type="button" onclick="answerQuiz(3, 'A', false, event)" class="quiz-btn-3 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-emerald-400 mr-1.5">A.</strong> Chỉ trả tiền lãi
+                </button>
+                <button type="button" onclick="answerQuiz(3, 'B', true, event)" class="quiz-btn-3 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-emerald-400 mr-1.5">B.</strong> Thanh toán tiền gốc và lãi theo cam kết
+                </button>
+                <button type="button" onclick="answerQuiz(3, 'C', false, event)" class="quiz-btn-3 w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer">
+                  <strong class="font-mono text-emerald-400 mr-1.5">C.</strong> Không cần hoàn trả
+                </button>
+              </div>
+            </div>
+            <div id="quiz-fb-3" class="mt-3 text-xs font-medium text-slate-400 min-h-[20px]">
+              Chọn 1 đáp án đúng
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: KẾT LUẬN ==================== -->
+    <section class="slide" data-index="11" data-title="Kết luận & Thông điệp cuối">
+      <div class="slide-inner items-center text-center">
+        <div class="stagger stagger-1 mb-3">
+          <span class="px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 font-mono text-xs font-bold uppercase tracking-widest">
+            12 • Thông điệp cuối
+          </span>
+        </div>
+
+        <h2 class="stagger stagger-2 text-2xl sm:text-4xl font-extrabold text-white mb-5" data-scramble>
+          Tổng kết <span class="text-gradient-cyber">bài học</span>
+        </h2>
+
+        <!-- Khung Hologram Vàng Kim sang trọng với viền xoay năng lượng -->
+        <div class="stagger stagger-3 tilt-card holo-gold-card p-6 sm:p-9 max-w-4xl mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/45 flex items-center justify-center text-amber-300 mx-auto mb-4 shadow-[0_0_24px_rgba(251,191,36,0.3)]">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <p class="text-lg sm:text-2xl md:text-3xl font-bold text-slate-100 leading-relaxed">
+            “Trái phiếu Chính phủ là một hình thức <span class="text-amber-300">tín dụng nhà nước</span> góp phần <span class="text-cyan-300">huy động nguồn vốn</span>, tạo thêm nguồn lực phục vụ <span class="text-emerald-300">xây dựng và phát triển đất nước</span>.”
+          </p>
+        </div>
+
+        <!-- Lời chào kết thúc -->
+        <div class="stagger stagger-4 mb-6">
+          <h3 class="text-2xl sm:text-4xl font-black text-gradient-gold tracking-tight">
+            Cảm ơn thầy cô và các bạn đã lắng nghe!
+          </h3>
+        </div>
+
+        <!-- Các nút tiện ích -->
+        <div class="stagger stagger-5 no-slide-click flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="launchCelebrationBurst(event)"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500/30 via-amber-500/30 to-cyan-500/30 hover:from-rose-500/50 hover:via-amber-500/50 hover:to-cyan-500/50 text-amber-200 border border-amber-400/50 font-extrabold text-sm shadow-[0_0_28px_rgba(251,191,36,0.32)] transition cursor-pointer">
+            <span>🎆 Bắn loạt pháo hoa [P]</span>
+          </button>
+
+          <button id="btn-grand-finale" type="button" onclick="toggleGrandFinale()"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/45 font-bold text-sm shadow-[0_0_22px_rgba(16,185,129,0.25)] transition cursor-pointer">
+            <span id="grand-finale-label">🎇 Đại tiệc pháo hoa: BẬT</span>
+          </button>
+
+          <button type="button" onclick="goToSlide(0)"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-extrabold text-sm shadow-[0_0_28px_rgba(251,191,36,0.4)] transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            <span>Trình chiếu lại từ đầu</span>
+          </button>
+
+          <button type="button" onclick="toggleOverview(true)"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Danh sách 12 Slide</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       6. THANH ĐIỀU HƯỚNG HUD NỔI GÓC DƯỚI
+       ========================================================================== -->
+  <nav class="no-slide-click fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-xl border border-cyan-400/25 shadow-[0_12px_35px_rgba(0,0,0,0.85)]">
+    <button id="btn-prev" type="button" title="Slide trước (Mũi tên trái)"
+      class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <button id="btn-counter" type="button" title="Mở lưới xem nhanh 12 slide (Phím G)"
+      class="px-3.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-cyan-400/25 font-mono text-xs sm:text-sm font-extrabold text-amber-300 tracking-wider transition cursor-pointer">
+      01 / 12
+    </button>
+
+    <button id="btn-next" type="button" title="Slide tiếp theo (Space / Mũi tên phải)"
+      class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ==========================================================================
+       7. BẢNG XEM TỔNG QUAN 12 SLIDE (SLIDE GRID OVERVIEW MODAL)
+       ========================================================================== -->
+  <div id="overview-modal" class="no-slide-click fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-2xl hidden flex-col p-6 md:p-10 overflow-y-auto">
+    <div class="max-w-6xl w-full mx-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <div>
+          <span class="font-mono text-xs text-cyan-400 uppercase tracking-wider">Điều hướng không gian</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Danh sách 12 Slide bài thuyết trình</h2>
+        </div>
+        <button type="button" onclick="toggleOverview(false)"
+          class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-semibold transition cursor-pointer">
+          Đóng (Esc)
+        </button>
+      </div>
+
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       8. HỆ THỐNG ENGINE CHUYỂN ĐỘNG 3D, ÂM THANH WEB AUDIO & TƯƠNG TÁC
+       ========================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       A. BỘ TỔNG HỢP ÂM THANH CỬ CHỈ & PHÁO HOA WEB AUDIO API (TACTILE SOUND FX)
+       -------------------------------------------------------------------------- */
+    class TactileCyberAudio {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+        this.noiseBuffer = null;
+        this.lastHoverTime = 0;
+        this.eqTimer = null;
+      }
+
+      // Khởi tạo AudioContext và bộ đệm nhiễu trắng cho tiếng gió lướt & nổ pháo
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+            this.createNoiseBuffer();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      createNoiseBuffer() {
+        if (!this.ctx) return;
+        const sampleRate = this.ctx.sampleRate;
+        const length = sampleRate * 1.5;
+        const buffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        this.noiseBuffer = buffer;
+      }
+
+      // Làm thanh Equalizer trên HUD nhảy theo nhịp âm thanh
+      pulseEqualizer(durationMs = 260) {
+        if (!this.enabled) return;
+        const eq = document.getElementById('audio-eq-bars');
+        if (!eq) return;
+        eq.classList.add('eq-active');
+        if (this.eqTimer) clearTimeout(this.eqTimer);
+        this.eqTimer = setTimeout(() => {
+          eq.classList.remove('eq-active');
+        }, durationMs);
+      }
+
+      // 1. Tiếng "tách" tinh thể siêu gọn khi di chuột qua thẻ/nút
+      playHoverTick() {
+        if (!this.enabled) return;
+        const nowMs = performance.now();
+        if (nowMs - this.lastHoverTime < 48) return; // Điều tiết nhịp tránh dồn âm quá dày
+        this.lastHoverTime = nowMs;
+
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1450, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.022);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.028, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.03);
+        this.pulseEqualizer(140);
+      }
+
+      // 2. Tiếng bấm nút cơ học công nghệ (xung cao tần + trầm ấm)
+      playClick(pitch = 720) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // Lớp xung cao giòn tan
+        const oscHigh = this.ctx.createOscillator();
+        const gainHigh = this.ctx.createGain();
+        oscHigh.type = 'triangle';
+        oscHigh.frequency.setValueAtTime(pitch, now);
+        oscHigh.frequency.exponentialRampToValueAtTime(pitch * 1.45, now + 0.045);
+
+        gainHigh.gain.setValueAtTime(0.055, now);
+        gainHigh.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+        oscHigh.connect(gainHigh);
+        gainHigh.connect(this.ctx.destination);
+        oscHigh.start(now);
+        oscHigh.stop(now + 0.06);
+
+        // Lớp trầm xúc giác (tactile thump)
+        const oscLow = this.ctx.createOscillator();
+        const gainLow = this.ctx.createGain();
+        oscLow.type = 'sine';
+        oscLow.frequency.setValueAtTime(160, now);
+        oscLow.frequency.exponentialRampToValueAtTime(55, now + 0.05);
+
+        gainLow.gain.setValueAtTime(0.07, now);
+        gainLow.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+        oscLow.connect(gainLow);
+        gainLow.connect(this.ctx.destination);
+        oscLow.start(now);
+        oscLow.stop(now + 0.065);
+
+        this.pulseEqualizer(180);
+      }
+
+      // 3. Tiếng lướt không gian 3D đa lớp khi chuyển slide
+      playSlideWhoosh(direction = 1) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // Lớp 1: Tiếng gió không gian qua bộ lọc Bandpass
+        if (this.noiseBuffer) {
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = this.noiseBuffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.value = 2.4;
+          filter.frequency.setValueAtTime(direction > 0 ? 280 : 950, now);
+          filter.frequency.exponentialRampToValueAtTime(direction > 0 ? 1150 : 260, now + 0.34);
+
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, now);
+          nGain.gain.linearRampToValueAtTime(0.09, now + 0.11);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(this.ctx.destination);
+          noise.start(now);
+          noise.stop(now + 0.4);
+        }
+
+        // Lớp 2: Dải synth không gian tạo chiều sâu 3D
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const sGain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        const f1Start = direction > 0 ? 150 : 420;
+        const f1End = direction > 0 ? 480 : 140;
+
+        osc1.frequency.setValueAtTime(f1Start, now);
+        osc1.frequency.exponentialRampToValueAtTime(f1End, now + 0.32);
+
+        osc2.frequency.setValueAtTime(f1Start * 1.5, now);
+        osc2.frequency.exponentialRampToValueAtTime(f1End * 1.5, now + 0.32);
+
+        sGain.gain.setValueAtTime(0.001, now);
+        sGain.gain.linearRampToValueAtTime(0.06, now + 0.08);
+        sGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+        osc1.connect(sGain);
+        osc2.connect(sGain);
+        sGain.connect(this.ctx.destination);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.36);
+        osc2.stop(now + 0.36);
+
+        this.pulseEqualizer(380);
+      }
+
+      // 4. Tiếng vuốt/cuộn chuột mượt mà
+      playGestureSwish(direction = 1) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || !this.noiseBuffer) return;
+
+        const now = this.ctx.currentTime;
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.noiseBuffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = 3.2;
+        filter.frequency.setValueAtTime(direction > 0 ? 400 : 1100, now);
+        filter.frequency.exponentialRampToValueAtTime(direction > 0 ? 1200 : 380, now + 0.16);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.18);
+      }
+
+      // 5. Tiếng tín hiệu dữ liệu khi giải mã chữ tiêu đề
+      playDecodeTick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(900 + Math.random() * 700, now);
+
+        gain.gain.setValueAtTime(0.014, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.03);
+      }
+
+      // 6. Chuỗi chuông hòa âm tăng dần cho 5 bước mô phỏng (Slide 7)
+      playProcessChime(stepIndex) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const scale = [523.25, 587.33, 659.25, 783.99, 880.0]; // C5, D5, E5, G5, A5
+        const freq = scale[(stepIndex - 1) % scale.length];
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        overtone.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.46);
+        overtone.stop(now + 0.46);
+        this.pulseEqualizer(320);
+      }
+
+      // 7A. Tiếng rít cao vút khi quả pháo hoa thăng thiên
+      playFireworkWhistle() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        const baseFreq = 480 + Math.random() * 180;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.6, now + 0.48);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.024, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.52);
+      }
+
+      // 7B. Tiếng nổ pháo hoa trầm uy lực + tiếng nổ lép bép lấp lánh (Crackle)
+      playFireworkExplosion(intensity = 1.0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+
+        // Lớp 1: Sub-bass trầm uy lực (125Hz -> 28Hz)
+        const sub = this.ctx.createOscillator();
+        const subGain = this.ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(125, now);
+        sub.frequency.exponentialRampToValueAtTime(28, now + 0.42);
+
+        subGain.gain.setValueAtTime(0.18 * intensity, now);
+        subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+        sub.connect(subGain);
+        subGain.connect(this.ctx.destination);
+        sub.start(now);
+        sub.stop(now + 0.46);
+
+        // Lớp 2: Tiếng nổ vang qua bộ lọc Lowpass
+        if (this.noiseBuffer) {
+          const boom = this.ctx.createBufferSource();
+          boom.buffer = this.noiseBuffer;
+
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(750, now);
+          lp.frequency.exponentialRampToValueAtTime(110, now + 0.55);
+
+          const bGain = this.ctx.createGain();
+          bGain.gain.setValueAtTime(0.16 * intensity, now);
+          bGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+
+          boom.connect(lp);
+          lp.connect(bGain);
+          bGain.connect(this.ctx.destination);
+          boom.start(now);
+          boom.stop(now + 0.6);
+
+          // Lớp 3: Các hạt lấp lánh nổ lép bép (Crackling Strobes) sau tiếng nổ chính
+          for (let c = 0; c < 5; c++) {
+            const delay = 0.14 + c * 0.065 + Math.random() * 0.04;
+            const crackle = this.ctx.createBufferSource();
+            crackle.buffer = this.noiseBuffer;
+
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(2400 + Math.random() * 1800, now + delay);
+            hp.Q.value = 4.0;
+
+            const cGain = this.ctx.createGain();
+            cGain.gain.setValueAtTime(0.045 * intensity, now + delay);
+            cGain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.045);
+
+            crackle.connect(hp);
+            hp.connect(cGain);
+            cGain.connect(this.ctx.destination);
+            crackle.start(now + delay);
+            crackle.stop(now + delay + 0.05);
+          }
+        }
+
+        this.pulseEqualizer(520);
+      }
+
+      // 8. Hợp âm Fanfare chúc mừng rạng rỡ
+      playSuccess() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5]; // C5, E5, G5, C6, E6
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.055;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.085, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        });
+        this.pulseEqualizer(480);
+      }
+
+      // 9. Âm báo lỗi nhẹ nhàng (Soft Double Pulse)
+      playError() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        [0, 0.11].forEach((offset, i) => {
+          const now = this.ctx.currentTime + offset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(i === 0 ? 190 : 145, now);
+          osc.frequency.linearRampToValueAtTime(i === 0 ? 155 : 115, now + 0.09);
+
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        });
+        this.pulseEqualizer(240);
+      }
+    }
+
+    const soundFX = new TactileCyberAudio();
+
+    // Tự động mở khóa AudioContext ngay lần tương tác đầu tiên
+    ['pointerdown', 'keydown', 'touchstart'].forEach((evtName) => {
+      window.addEventListener(evtName, () => soundFX.init(), { once: true, passive: true });
+    });
+
+    /* --------------------------------------------------------------------------
+       B. HIỆU ỨNG GIẢI MÃ CHỮ KINETIC TEXT SCRAMBLE KÈM ÂM THANH DỮ LIỆU
+       -------------------------------------------------------------------------- */
+    const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&$@<>';
+
+    function runCyberScramble(element) {
+      if (!element) return;
+
+      const textNodes = [];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.trim().length > 0) {
+          if (!node._originalText) {
+            node._originalText = node.nodeValue;
+          }
+          textNodes.push(node);
+        }
+      }
+
+      if (element._scrambleRaf) {
+        cancelAnimationFrame(element._scrambleRaf);
+      }
+
+      const startTime = performance.now();
+      const duration = 660;
+      let lastTick = 0;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+
+        if (now - lastTick > 65 && progress < 0.92) {
+          lastTick = now;
+          soundFX.playDecodeTick();
+        }
+
+        textNodes.forEach((tNode) => {
+          const orig = tNode._originalText;
+          const revealCount = Math.floor(orig.length * progress);
+          let out = '';
+
+          for (let i = 0; i < orig.length; i++) {
+            const ch = orig[i];
+            if (ch === ' ' || ch === '\n' || ch === '\t' || i < revealCount) {
+              out += ch;
+            } else {
+              out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+            }
+          }
+          tNode.nodeValue = out;
+        });
+
+        if (progress < 1) {
+          element._scrambleRaf = requestAnimationFrame(step);
+        } else {
+          textNodes.forEach((tNode) => {
+            tNode.nodeValue = tNode._originalText;
+          });
+        }
+      }
+
+      element._scrambleRaf = requestAnimationFrame(step);
+    }
+
+    /* --------------------------------------------------------------------------
+       C. HIỆU ỨNG THẺ NGHIÊNG 3D (3D TILT), SPOTLIGHT & ÂM THANH DI CHUỘT
+       -------------------------------------------------------------------------- */
+    function init3DTiltCards() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          soundFX.playHoverTick();
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4.5;
+          const rotateY = ((x - centerX) / centerX) * 4.5;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // Gắn tiếng hover tinh tế cho toàn bộ nút bấm và từ khóa
+      document.querySelectorAll('button, .keyword-pill').forEach((el) => {
+        el.addEventListener('mouseenter', () => soundFX.playHoverTick());
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       D. BỘ ĐẾM SỐ TỰ ĐỘNG CHO SLIDE 8 ("100 TỶ ĐỒNG")
+       -------------------------------------------------------------------------- */
+    function animateCounter100Ty() {
+      const el = document.getElementById('counter-100-ty');
+      if (!el) return;
+      const target = 100;
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 4);
+        el.textContent = Math.round(eased * target);
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* --------------------------------------------------------------------------
+       E. QUẢN LÝ CHUYỂN SLIDE & TRẠNG THÁI TRÌNH CHIẾU
+       -------------------------------------------------------------------------- */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let isOverviewOpen = false;
+    let wheelLock = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const progressBar = document.getElementById('progress-bar');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnCounter = document.getElementById('btn-counter');
+    const hudSlideTitle = document.getElementById('hud-slide-title');
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+
+    function goToSlide(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentSlide) {
+        return;
+      }
+
+      const direction = targetIndex > currentSlide ? 1 : -1;
+      currentSlide = targetIndex;
+
+      soundFX.playSlideWhoosh(direction);
+      triggerShockwave(window.innerWidth / 2, window.innerHeight / 2);
+
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'prev', 'next');
+        if (idx === currentSlide) {
+          slide.classList.add('active');
+          const scrambleTitle = slide.querySelector('[data-scramble]');
+          if (scrambleTitle) {
+            runCyberScramble(scrambleTitle);
+          }
+        } else if (idx < currentSlide) {
+          slide.classList.add('prev');
+        } else {
+          slide.classList.add('next');
+        }
+      });
+
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      btnCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      hudSlideTitle.textContent = slides[currentSlide].getAttribute('data-title') || '';
+
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.disabled = currentSlide === totalSlides - 1;
+
+      if (currentSlide === 7) {
+        animateCounter100Ty();
+      }
+
+      // Tự động kích hoạt Đại tiệc pháo hoa khi tới Slide 12 (Trang Kết luận)
+      if (currentSlide === 11) {
+        startGrandFinale();
+      } else {
+        stopGrandFinale();
+      }
+
+      if (currentSlide !== 6 && simInterval) {
+        stopProcessSimulation();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    /* --------------------------------------------------------------------------
+       F. ĐIỀU KHIỂN BÀN PHÍM, CHUỘT, CẢM ỨNG & CLICK ĐÚP BẮN PHÁO HOA
+       -------------------------------------------------------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        if (e.key === 'Escape') document.activeElement.blur();
+        return;
+      }
+
+      if (isOverviewOpen) {
+        if (e.key === 'Escape' || e.key.toLowerCase() === 'g') {
+          e.preventDefault();
+          toggleOverview(false);
+        }
+        return;
+      }
+
+      switch (e.key) {
+        case ' ':
+        case 'ArrowRight':
+        case 'ArrowDown':
+        case 'PageDown':
+          e.preventDefault();
+          nextSlide();
+          break;
+        case 'ArrowLeft':
+        case 'ArrowUp':
+        case 'PageUp':
+          e.preventDefault();
+          prevSlide();
+          break;
+        case 'p':
+        case 'P':
+          e.preventDefault();
+          launchFireworkSalvo(7);
+          break;
+        case 'f':
+        case 'F':
+          e.preventDefault();
+          toggleFullscreen();
+          break;
+        case 'g':
+        case 'G':
+          e.preventDefault();
+          toggleOverview(true);
+          break;
+        case 'm':
+        case 'M':
+          e.preventDefault();
+          toggleSound();
+          break;
+        case 'Home':
+          e.preventDefault();
+          goToSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+          break;
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (isOverviewOpen || wheelLock) return;
+      if (Math.abs(e.deltaY) < 28) return;
+
+      wheelLock = true;
+      soundFX.playGestureSwish(e.deltaY > 0 ? 1 : -1);
+      if (e.deltaY > 0) nextSlide();
+      else prevSlide();
+
+      setTimeout(() => { wheelLock = false; }, 820);
+    }, { passive: true });
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (isOverviewOpen) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+        soundFX.playGestureSwish(dx < 0 ? 1 : -1);
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    const viewportEl = document.getElementById('presentation-viewport');
+
+    viewportEl.addEventListener('click', (e) => {
+      if (isOverviewOpen) return;
+      if (window.getSelection && window.getSelection().toString().length > 0) return;
+      if (e.target.closest('.no-slide-click, button, a, input, [contenteditable="true"]')) {
+        return;
+      }
+      nextSlide();
+    });
+
+    // Click đúp vào vùng nền trống để bắn một quả pháo hoa ngay tại vị trí con trỏ!
+    viewportEl.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button, a, input, [contenteditable="true"]')) return;
+      launchRocket(e.clientX, e.clientY);
+    });
+
+    btnPrev.addEventListener('click', prevSlide);
+    btnNext.addEventListener('click', nextSlide);
+    btnCounter.addEventListener('click', () => toggleOverview(true));
+    document.getElementById('btn-overview-top').addEventListener('click', () => toggleOverview(true));
+    document.getElementById('btn-fireworks').addEventListener('click', () => {
+      soundFX.playClick(860);
+      launchFireworkSalvo(7);
+    });
+
+    /* --------------------------------------------------------------------------
+       G. TOÀN MÀN HÌNH & BẬT/TẮT ÂM THANH
+       -------------------------------------------------------------------------- */
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const fsLabel = document.getElementById('fs-label');
+    const iconFsEnter = document.getElementById('icon-fs-enter');
+    const iconFsExit = document.getElementById('icon-fs-exit');
+
+    function updateFullscreenUI() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      fsLabel.textContent = isFs ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+      iconFsEnter.classList.toggle('hidden', isFs);
+      iconFsExit.classList.toggle('hidden', !isFs);
+    }
+
+    async function toggleFullscreen() {
+      soundFX.playClick(760);
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          const docEl = document.documentElement;
+          if (docEl.requestFullscreen) await docEl.requestFullscreen();
+          else if (docEl.webkitRequestFullscreen) await docEl.webkitRequestFullscreen();
+        } else {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+        }
+      } catch (err) {
+        showToast('Trình duyệt giới hạn toàn màn hình trong khung nhúng. Hãy nhấn F11 hoặc mở toàn trang.');
+      }
+    }
+
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', updateFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+    function toggleSound() {
+      soundFX.enabled = !soundFX.enabled;
+      const eqBars = document.getElementById('audio-eq-bars');
+      const iconOff = document.getElementById('icon-sound-off');
+      eqBars.classList.toggle('hidden', !soundFX.enabled);
+      iconOff.classList.toggle('hidden', soundFX.enabled);
+      if (soundFX.enabled) {
+        soundFX.playClick(840);
+        showToast('Đã bật âm thanh cử chỉ & pháo hoa');
+      } else {
+        showToast('Đã tắt âm thanh');
+      }
+    }
+    document.getElementById('btn-sound').addEventListener('click', toggleSound);
+
+    /* --------------------------------------------------------------------------
+       H. BẢNG XEM TỔNG QUAN 12 SLIDE
+       -------------------------------------------------------------------------- */
+    function renderOverviewGrid() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const num = String(idx + 1).padStart(2, '0');
+        const isCurrent = idx === currentSlide;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `p-4 rounded-2xl text-left border transition-all cursor-pointer flex flex-col justify-between min-h-[110px] ${
+          isCurrent
+            ? 'bg-amber-400/18 border-amber-400 shadow-[0_0_28px_rgba(251,191,36,0.3)]'
+            : 'bg-slate-900/85 hover:bg-slate-800/95 border-slate-700/80 hover:border-cyan-400/50'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md ${
+              isCurrent ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-cyan-300'
+            }">SLIDE ${num}</span>
+            ${isCurrent ? '<span class="text-[11px] font-mono text-amber-300">Đang chiếu</span>' : ''}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white line-clamp-2">${title}</p>
+        `;
+
+        card.addEventListener('mouseenter', () => soundFX.playHoverTick());
+        card.addEventListener('click', () => {
+          toggleOverview(false);
+          goToSlide(idx);
+        });
+
+        overviewGrid.appendChild(card);
+      });
+    }
+
+    function toggleOverview(open) {
+      soundFX.playClick(640);
+      isOverviewOpen = open;
+      if (open) {
+        renderOverviewGrid();
+        overviewModal.classList.remove('hidden');
+        overviewModal.classList.add('flex');
+      } else {
+        overviewModal.classList.add('hidden');
+        overviewModal.classList.remove('flex');
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       I. LƯU TÊN NHÓM & THÀNH VIÊN TRÊN SLIDE 1
+       -------------------------------------------------------------------------- */
+    const editableGroup = document.getElementById('editable-group');
+    const editableMembers = document.getElementById('editable-members');
+
+    try {
+      const savedGroup = localStorage.getItem('ktpl10_tpcp_group');
+      const savedMembers = localStorage.getItem('ktpl10_tpcp_members');
+      if (savedGroup) editableGroup.textContent = savedGroup;
+      if (savedMembers) editableMembers.textContent = savedMembers;
+    } catch (e) {}
+
+    editableGroup.addEventListener('input', () => {
+      try { localStorage.setItem('ktpl10_tpcp_group', editableGroup.textContent.trim()); } catch (e) {}
+    });
+    editableMembers.addEventListener('input', () => {
+      try { localStorage.setItem('ktpl10_tpcp_members', editableMembers.textContent.trim()); } catch (e) {}
+    });
+
+    /* --------------------------------------------------------------------------
+       J. TƯƠNG TÁC SLIDE 2, SLIDE 3, SLIDE 7, SLIDE 11 & SLIDE 12
+       -------------------------------------------------------------------------- */
+    function selectWarmupOption(opt, event) {
+      const card = document.getElementById(`warmup-card-${opt}`);
+      const fb = document.getElementById(`warmup-fb-${opt}`);
+      const badge = document.getElementById(`warmup-badge-${opt}`);
+
+      fb.classList.remove('hidden');
+      badge.classList.remove('hidden');
+
+      if (opt === 'B') {
+        soundFX.playSuccess();
+        card.classList.add('border-emerald-400', 'bg-emerald-950/40', 'shadow-[0_0_32px_rgba(16,185,129,0.35)]');
+        badge.textContent = 'ĐÁP ÁN ĐÚNG';
+        badge.className = 'text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/45';
+        if (event) {
+          detonateFirework(event.clientX, event.clientY, 1.1);
+        }
+        launchFireworkSalvo(7);
+      } else {
+        soundFX.playError();
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake', 'border-rose-400/80', 'bg-rose-950/35');
+        badge.textContent = 'CHƯA CHÍNH XÁC';
+        badge.className = 'text-xs font-mono px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/45';
+      }
+    }
+
+    function resetWarmup() {
+      soundFX.playClick(540);
+      ['A', 'B', 'C'].forEach((key) => {
+        const card = document.getElementById(`warmup-card-${key}`);
+        const fb = document.getElementById(`warmup-fb-${key}`);
+        const badge = document.getElementById(`warmup-badge-${key}`);
+        card.classList.remove('animate-shake', 'border-emerald-400', 'bg-emerald-950/40', 'shadow-[0_0_32px_rgba(16,185,129,0.35)]', 'border-rose-400/80', 'bg-rose-950/35');
+        fb.classList.add('hidden');
+        badge.classList.add('hidden');
+      });
+    }
+
+    function highlightKeywordCard(num) {
+      soundFX.playClick(760);
+      [1, 2, 3].forEach((i) => {
+        const c = document.getElementById(`kw-card-${i}`);
+        if (i === num) {
+          c.style.transform = 'translateY(-8px) scale(1.03)';
+          c.style.boxShadow = '0 0 34px rgba(251, 191, 36, 0.38)';
+          setTimeout(() => {
+            c.style.transform = '';
+            c.style.boxShadow = '';
+          }, 1200);
+        }
+      });
+    }
+
+    // Slide 7: Mô phỏng quy trình 5 bước với chuỗi hợp âm hòa thanh
+    let simInterval = null;
+    let simStep = 0;
+
+    const simDescriptions = [
+      'Bước 1: Nhà nước công bố đợt phát hành Trái phiếu Chính phủ với mệnh giá, kỳ hạn và lãi suất minh bạch.',
+      'Bước 2: Các tổ chức tài chính, doanh nghiệp và người dân đăng ký mua trái phiếu.',
+      'Bước 3: Nguồn vốn được huy động tập trung về ngân sách nhà nước.',
+      'Bước 4: Nhà nước giải ngân nguồn vốn vào các công trình hạ tầng và mục tiêu phát triển kinh tế – xã hội.',
+      'Bước 5: Khi trái phiếu đáo hạn, Nhà nước thanh toán đầy đủ tiền gốc và lãi theo cam kết.'
+    ];
+
+    function highlightProcessStep(stepNum) {
+      for (let i = 1; i <= 5; i++) {
+        const stepEl = document.getElementById(`proc-step-${i}`);
+        if (stepEl) stepEl.classList.toggle('step-active', i === stepNum);
+        if (i < 5) {
+          const arrowEl = document.getElementById(`proc-arrow-${i}`);
+          if (arrowEl) arrowEl.classList.toggle('arrow-active', i === stepNum);
+        }
+      }
+
+      const simCaption = document.getElementById('sim-caption');
+      const simCounter = document.getElementById('sim-step-counter');
+      const simIndicator = document.getElementById('sim-indicator');
+
+      if (stepNum >= 1 && stepNum <= 5) {
+        soundFX.playProcessChime(stepNum);
+        simCaption.innerHTML = `<strong class="text-amber-300">${simDescriptions[stepNum - 1]}</strong>`;
+        simCounter.textContent = `Bước ${stepNum} / 5`;
+        simIndicator.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
+      } else {
+        simCaption.innerHTML = 'Nhấn nút <strong class="text-amber-300">“Kích hoạt mô phỏng dòng vốn”</strong> để theo dõi chu trình khép kín từ phát hành đến đáo hạn.';
+        simCounter.textContent = 'Sẵn sàng';
+        simIndicator.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400';
+      }
+    }
+
+    function stopProcessSimulation() {
+      if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+      }
+      simStep = 0;
+      highlightProcessStep(0);
+      document.getElementById('btn-simulate-text').textContent = 'Kích hoạt mô phỏng dòng vốn';
+    }
+
+    function toggleProcessSimulation() {
+      if (simInterval) {
+        soundFX.playClick(520);
+        stopProcessSimulation();
+        return;
+      }
+      document.getElementById('btn-simulate-text').textContent = 'Dừng mô phỏng';
+      simStep = 1;
+      highlightProcessStep(simStep);
+
+      simInterval = setInterval(() => {
+        simStep++;
+        if (simStep > 5) simStep = 1;
+        highlightProcessStep(simStep);
+      }, 1650);
+    }
+
+    // Slide 11: Mini-Game 3 câu hỏi + Pháo hoa liên hoàn
+    const quizAnswered = { 1: false, 2: false, 3: false };
+    let quizScore = 0;
+    let quizCombo = 0;
+
+    function answerQuiz(qNum, choice, isCorrect, event) {
+      if (quizAnswered[qNum]) return;
+      quizAnswered[qNum] = true;
+
+      const btns = document.querySelectorAll(`.quiz-btn-${qNum}`);
+      const fb = document.getElementById(`quiz-fb-${qNum}`);
+      const card = document.getElementById(`quiz-q-${qNum}`);
+
+      btns.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-default');
+        const text = btn.textContent.trim();
+        if (text.startsWith(choice + '.')) {
+          btn.classList.remove('opacity-70', 'bg-slate-900/85', 'border-slate-700');
+          if (isCorrect) {
+            btn.classList.add('bg-emerald-500/25', 'border-emerald-400', 'text-emerald-200', 'font-bold');
+          } else {
+            btn.classList.add('bg-rose-500/25', 'border-rose-400', 'text-rose-200');
+          }
+        }
+      });
+
+      const answeredCount = Object.values(quizAnswered).filter(Boolean).length;
+      document.getElementById('quiz-progress-bar').style.width = `${(answeredCount / 3) * 100}%`;
+
+      if (isCorrect) {
+        quizScore++;
+        quizCombo++;
+        soundFX.playSuccess();
+        document.getElementById('quiz-score').textContent = quizScore;
+        const comboEl = document.getElementById('quiz-combo');
+        if (quizCombo >= 2) {
+          comboEl.textContent = `COMBO x${quizCombo}`;
+          comboEl.classList.remove('hidden');
+        }
+        fb.innerHTML = '<span class="text-emerald-300 font-bold">✓ Chính xác! +1 điểm cho cả lớp.</span>';
+        if (event) {
+          detonateFirework(event.clientX, event.clientY, 1.05);
+        }
+        // Bắn 6 quả pháo hoa, hoặc 12 quả nếu đạt điểm tuyệt đối 3/3!
+        launchFireworkSalvo(quizScore === 3 ? 12 : 6);
+      } else {
+        quizCombo = 0;
+        document.getElementById('quiz-combo').classList.add('hidden');
+        soundFX.playError();
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+        const correctMap = {
+          1: 'B. Chính phủ',
+          2: 'A. Tín phiếu kho bạc',
+          3: 'B. Thanh toán tiền gốc và lãi theo cam kết'
+        };
+        fb.innerHTML = `<span class="text-rose-300">✗ Chưa đúng! Đáp án đúng: <strong class="text-emerald-300">${correctMap[qNum]}</strong></span>`;
+      }
+    }
+
+    function resetQuiz() {
+      soundFX.playClick(560);
+      quizScore = 0;
+      quizCombo = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-combo').classList.add('hidden');
+      document.getElementById('quiz-progress-bar').style.width = '0%';
+
+      [1, 2, 3].forEach((qNum) => {
+        quizAnswered[qNum] = false;
+        const btns = document.querySelectorAll(`.quiz-btn-${qNum}`);
+        btns.forEach((btn) => {
+          btn.disabled = false;
+          btn.className = `quiz-btn-${qNum} w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-sm text-slate-200 transition cursor-pointer`;
+        });
+        document.getElementById(`quiz-fb-${qNum}`).textContent = 'Chọn 1 đáp án đúng';
+      });
+    }
+
+    function launchCelebrationBurst(event) {
+      soundFX.playSuccess();
+      if (event) {
+        detonateFirework(event.clientX, event.clientY, 1.2);
+      }
+      launchFireworkSalvo(10);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-[-10px]');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-[-10px]');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3400);
+    }
+
+    /* --------------------------------------------------------------------------
+       K. NỀN CANVAS 3D + HỆ THỐNG PHÁO HOA ĐA TẦNG VẬT LÝ (MULTI-STAGE FIREWORKS)
+       -------------------------------------------------------------------------- */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    let rockets = [];
+    let bursts = [];
+    let flashes = [];
+    let shockwaves = [];
+    let gridOffset = 0;
+    let grandFinaleTimer = null;
+    const mouse = { x: -9999, y: -9999 };
+
+    const FIREWORK_PALETTES = [
+      { primary: '#FBBF24', secondary: '#00F0FF', accent: '#FEF08A' }, // Vàng kim + Cyan
+      { primary: '#38BDF8', secondary: '#F43F5E', accent: '#E0F2FE' }, // Xanh điện + Hồng neon
+      { primary: '#10B981', secondary: '#FBBF24', accent: '#A7F3D0' }, // Ngọc lục bảo + Vàng
+      { primary: '#A855F7', secondary: '#00F0FF', accent: '#F3E8FF' }, // Tím điện + Cyan
+      { primary: '#F43F5E', secondary: '#FBBF24', accent: '#FFE4E6' }  // Đỏ pháo hoa + Vàng kim
+    ];
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }, { passive: true });
+
+    function triggerShockwave(x, y, color = 'rgba(0, 240, 255,') {
+      shockwaves.push({
+        x,
+        y,
+        radius: 8,
+        maxRadius: Math.max(width, height) * 0.55,
+        alpha: 0.55,
+        color
+      });
+    }
+
+    // Phóng 1 quả pháo hoa thăng thiên từ đáy màn hình tới điểm nổ (targetX, targetY)
+    function launchRocket(targetX, targetY) {
+      const tx = targetX !== undefined ? targetX : width * (0.14 + Math.random() * 0.72);
+      const ty = targetY !== undefined ? targetY : height * (0.14 + Math.random() * 0.36);
+      const startX = tx + (Math.random() - 0.5) * 160;
+      const startY = height + 10;
+
+      const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+      const styleRoll = Math.random();
+      const style = styleRoll < 0.45 ? 'chrysanthemum' : styleRoll < 0.8 ? 'doubleRing' : 'willow';
+
+      soundFX.playFireworkWhistle();
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        tx,
+        ty,
+        vx: (tx - startX) / 42,
+        vy: (ty - startY) / 42,
+        wobblePhase: Math.random() * Math.PI * 2,
+        palette,
+        style,
+        trail: []
+      });
+    }
+
+    // Kích nổ quả pháo tạo chớp sáng trung tâm + đa tầng tia lửa + hạt lấp lánh
+    function detonateFirework(x, y, scale = 1.0, customPalette = null, customStyle = null) {
+      const palette = customPalette || FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+      const style = customStyle || (Math.random() < 0.5 ? 'doubleRing' : 'chrysanthemum');
+
+      soundFX.playFireworkExplosion(Math.min(1.2, scale));
+
+      // Chớp sáng trung tâm & vòng sóng xung kích
+      flashes.push({
+        x,
+        y,
+        radius: 10,
+        maxRadius: 72 * scale,
+        alpha: 0.9,
+        color: palette.accent
+      });
+      triggerShockwave(x, y, 'rgba(251, 191, 36,');
+
+      // Tầng 1: Vòng hạt chính rực rỡ (72 - 96 hạt)
+      const outerCount = Math.floor((76 + Math.random() * 22) * scale);
+      const isWillow = style === 'willow';
+
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.08;
+        const speed = (isWillow ? (3.6 + Math.random() * 4.4) : (4.2 + Math.random() * 4.8)) * scale;
+        bursts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          drag: isWillow ? 0.955 : 0.968,
+          gravity: isWillow ? 0.075 : 0.055,
+          size: (isWillow ? 2.4 : 2.8) + Math.random() * 1.4,
+          color: i % 4 === 0 ? palette.accent : palette.primary,
+          life: 1.0,
+          decay: isWillow ? (0.011 + Math.random() * 0.006) : (0.014 + Math.random() * 0.008),
+          strobe: Math.random() < 0.28,
+          history: []
+        });
+      }
+
+      // Tầng 2: Lõi hoa cúc tương phản bên trong (36 - 48 hạt)
+      const innerCount = Math.floor(40 * scale);
+      for (let j = 0; j < innerCount; j++) {
+        const angle = (Math.PI * 2 * j) / innerCount + Math.random() * 0.15;
+        const speed = (2.1 + Math.random() * 2.4) * scale;
+        bursts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          drag: 0.962,
+          gravity: 0.05,
+          size: 2.3 + Math.random() * 1.2,
+          color: palette.secondary,
+          life: 1.0,
+          decay: 0.016 + Math.random() * 0.008,
+          strobe: Math.random() < 0.35,
+          history: []
+        });
+      }
+    }
+
+    // Bắn liên hoàn nhiều quả pháo hoa dồn dập khắp bầu trời
+    function launchFireworkSalvo(count = 7) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const laneX = width * (0.12 + ((i % 5) / 4) * 0.76 + (Math.random() - 0.5) * 0.1);
+          const laneY = height * (0.14 + Math.random() * 0.34);
+          launchRocket(laneX, laneY);
+        }, i * 145);
+      }
+    }
+
+    // Chế độ Đại tiệc pháo hoa liên tục (Grand Finale Mode)
+    function startGrandFinale() {
+      if (grandFinaleTimer) return;
+      launchFireworkSalvo(6);
+      grandFinaleTimer = setInterval(() => {
+        const burstBatch = 3 + Math.floor(Math.random() * 3); // 3 - 5 quả mỗi đợt
+        for (let i = 0; i < burstBatch; i++) {
+          setTimeout(() => launchRocket(), i * 120);
+        }
+      }, 780);
+      updateGrandFinaleButtonUI(true);
+    }
+
+    function stopGrandFinale() {
+      if (grandFinaleTimer) {
+        clearInterval(grandFinaleTimer);
+        grandFinaleTimer = null;
+      }
+      updateGrandFinaleButtonUI(false);
+    }
+
+    function toggleGrandFinale() {
+      soundFX.playClick(820);
+      if (grandFinaleTimer) {
+        stopGrandFinale();
+      } else {
+        startGrandFinale();
+      }
+    }
+
+    function updateGrandFinaleButtonUI(isRunning) {
+      const label = document.getElementById('grand-finale-label');
+      if (label) {
+        label.textContent = isRunning ? '🎇 Đại tiệc pháo hoa: ĐANG BẬT' : '🎇 Đại tiệc pháo hoa: TẠM DỪNG';
+      }
+    }
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initNodes();
+    }
+
+    function initNodes() {
+      const count = Math.min(72, Math.floor((width * height) / 21000));
+      nodes = [];
+      for (let i = 0; i < count; i++) {
+        const isGold = Math.random() < 0.32;
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          radius: Math.random() * 2.2 + 1.2,
+          color: isGold ? '#FBBF24' : '#00F0FF'
+        });
+      }
+    }
+
+    function drawPerspectiveGrid() {
+      const horizonY = height * 0.56;
+      const bottomY = height;
+      const gridHeight = bottomY - horizonY;
+
+      ctx.save();
+      const numVertical = 18;
+      for (let i = -numVertical; i <= numVertical; i++) {
+        const topX = width * 0.5 + i * (width * 0.032);
+        const botX = width * 0.5 + i * (width * 0.14);
+
+        const grad = ctx.createLinearGradient(0, horizonY, 0, bottomY);
+        grad.addColorStop(0, 'rgba(0, 240, 255, 0)');
+        grad.addColorStop(1, 'rgba(0, 240, 255, 0.12)');
+
+        ctx.beginPath();
+        ctx.moveTo(topX, horizonY);
+        ctx.lineTo(botX, bottomY);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      gridOffset = (gridOffset + 0.38) % 40;
+      const rows = 9;
+      for (let r = 0; r < rows; r++) {
+        const progress = (r + gridOffset / 40) / rows;
+        const y = horizonY + Math.pow(progress, 1.85) * gridHeight;
+        const alpha = progress * 0.14;
+
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Vẽ lưới phối cảnh 3D Cyber-Grid
+      drawPerspectiveGrid();
+
+      // 2. Vẽ sóng xung kích
+      for (let s = shockwaves.length - 1; s >= 0; s--) {
+        const sw = shockwaves[s];
+        sw.radius += 20;
+        sw.alpha *= 0.93;
+
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `${sw.color} ${sw.alpha})`;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        if (sw.alpha < 0.015 || sw.radius > sw.maxRadius) {
+          shockwaves.splice(s, 1);
+        }
+      }
+
+      // 3. Cập nhật & vẽ mạng lưới hạt nơ-ron tương tác chuột
+      for (let i = 0; i < nodes.length; i++) {
+        const p = nodes[i];
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < 140 && mdist > 0.1) {
+          const force = (140 - mdist) / 140;
+          p.x += (mdx / mdist) * force * 1.6;
+          p.y += (mdy / mdist) * force * 1.6;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const p2 = nodes[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            const alpha = (1 - dist / 140) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // 4. Vẽ chớp sáng trung tâm vụ nổ pháo hoa
+      for (let f = flashes.length - 1; f >= 0; f--) {
+        const fl = flashes[f];
+        fl.radius += 7;
+        fl.alpha *= 0.84;
+
+        ctx.save();
+        const grad = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.radius);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${fl.alpha})`);
+        grad.addColorStop(0.5, `rgba(251, 191, 36, ${fl.alpha * 0.6})`);
+        grad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fl.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (fl.alpha < 0.02 || fl.radius > fl.maxRadius) {
+          flashes.splice(f, 1);
+        }
+      }
+
+      // 5. Cập nhật & vẽ các quả pháo hoa thăng thiên (Rockets)
+      for (let r = rockets.length - 1; r >= 0; r--) {
+        const rk = rockets[r];
+        rk.wobblePhase += 0.25;
+        rk.x += rk.vx + Math.sin(rk.wobblePhase) * 0.75;
+        rk.y += rk.vy;
+        rk.vy *= 0.988; // Giảm tốc nhẹ khi lên cao
+
+        rk.trail.push({ x: rk.x, y: rk.y });
+        if (rk.trail.length > 10) rk.trail.shift();
+
+        // Vẽ đuôi lửa thăng thiên
+        ctx.save();
+        for (let t = 0; t < rk.trail.length; t++) {
+          const pt = rk.trail[t];
+          const ratio = (t + 1) / rk.trail.length;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, ratio * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = t % 2 === 0 ? `rgba(251, 191, 36, ${ratio * 0.85})` : `rgba(0, 240, 255, ${ratio * 0.85})`;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Kích nổ khi đạt tới độ cao mục tiêu
+        if (rk.y <= rk.ty || rk.vy >= -1.5) {
+          detonateFirework(rk.x, rk.y, 1.05, rk.palette, rk.style);
+          rockets.splice(r, 1);
+        }
+      }
+
+      // 6. Cập nhật & vẽ các tia pháo hoa đa tầng + vệt đuôi + hạt lấp lánh
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let b = bursts.length - 1; b >= 0; b--) {
+        const pt = bursts[b];
+        pt.history.push({ x: pt.x, y: pt.y });
+        if (pt.history.length > 5) pt.history.shift();
+
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vx *= pt.drag;
+        pt.vy *= pt.drag;
+        pt.vy += pt.gravity;
+        pt.life -= pt.decay;
+
+        if (pt.life <= 0) {
+          bursts.splice(b, 1);
+          continue;
+        }
+
+        // Hiệu ứng nhấp nháy lấp lánh (Crackling Strobe)
+        const twinkle = pt.strobe ? (Math.random() > 0.35 ? 1 : 0.15) : 1;
+        const alpha = Math.max(0, pt.life * twinkle);
+
+        // Vẽ vệt đuôi sáng mượt
+        if (pt.history.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(pt.history[0].x, pt.history[0].y);
+          for (let h = 1; h < pt.history.length; h++) {
+            ctx.lineTo(pt.history[h].x, pt.history[h].y);
+          }
+          ctx.strokeStyle = pt.color;
+          ctx.globalAlpha = alpha * 0.55;
+          ctx.lineWidth = pt.size * 0.85;
+          ctx.stroke();
+        }
+
+        // Vẽ đầu hạt pháo hoa phát sáng
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fillStyle = pt.color;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      animateCanvas();
+      init3DTiltCards();
+      btnPrev.disabled = true;
+
+      const firstTitle = slides[0].querySelector('[data-scramble]');
+      if (firstTitle) runCyberScramble(firstTitle);
+    };
+  </script>
+</body>
+</html>
